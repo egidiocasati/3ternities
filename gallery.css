@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&display=swap');
 *{box-sizing:border-box}
 :root{color-scheme:dark;--background:#111110;--foreground:#e9e6df;--muted:#a19c92}
 html,body{margin:0;min-height:100%;background:var(--background);color:var(--foreground)}
@@ -11,7 +12,7 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
 .work figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:clamp(15px,2.4vh,24px)}
 .art{height:min(61vh,640px);height:min(61dvh,640px);width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .art img{height:100%;width:100%;object-fit:contain;display:block;transition:filter .25s ease,transform .35s ease}
-figcaption{font-size:clamp(18px,2vw,25px);font-weight:300;letter-spacing:.08em;text-align:center;line-height:1.35;color:#ddd9d2;transition:color .25s ease}
+figcaption{font-family:'Cormorant Garamond','Bodoni 72',Didot,'Palatino Linotype',Palatino,Georgia,serif;font-size:clamp(27px,3vw,38px);font-weight:400;font-style:italic;letter-spacing:.012em;text-align:center;line-height:1.10;color:#e3ded4;transition:color .25s ease}
 .work:hover .art img{filter:brightness(1.05);transform:scale(1.012)}
 .work:hover figcaption,.work:focus-visible figcaption{color:#fff}
 .work:focus-visible{outline:1px solid #c5bdb0}
