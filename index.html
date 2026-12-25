@@ -1,24 +1,50 @@
-<!doctype html><html lang="it" prefix="og: https://ogp.me/ns#">
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FUI / 3TERNITIES — ASI study</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111110">
+<title>3TERNITIES — Egidio Casati</title>
+<meta name="description" content="A collection of living digital artworks by Egidio Casati.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="FUI / 3TERNITIES">
-<meta property="og:description" content="Nature. Art. Information. Three eternities. A living digital artwork by Egidio Casati.">
+<meta property="og:title" content="3TERNITIES">
+<meta property="og:description" content="A collection of living digital artworks by Egidio Casati.">
 <meta property="og:url" content="https://egidiocasati.github.io/3ternities/">
-<meta property="og:image" content="https://egidiocasati.github.io/3ternities/social-preview.jpg">
+<meta property="og:image" content="https://egidiocasati.github.io/3ternities/fui/social-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="A monumental marble face, alpine mountains and a morphing metallic ASI sculpture.">
+<meta property="og:image:alt" content="fui, a living digital artwork by Egidio Casati.">
+<meta property="og:image" content="https://egidiocasati.github.io/3ternities/winter-breeze/artwork.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1600">
+<meta property="og:image:alt" content="winter breeze, a living digital artwork by Egidio Casati.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="FUI / 3TERNITIES">
-<meta name="twitter:description" content="Nature. Art. Information. Three eternities. A living digital artwork by Egidio Casati.">
-<meta name="twitter:image" content="https://egidiocasati.github.io/3ternities/social-preview.jpg">
+<meta name="twitter:title" content="3TERNITIES">
+<meta name="twitter:description" content="A collection of living digital artworks by Egidio Casati.">
+<meta name="twitter:image" content="https://egidiocasati.github.io/3ternities/fui/social-preview.jpg">
 <link rel="canonical" href="https://egidiocasati.github.io/3ternities/">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="gallery.css">
 </head>
 <body>
-<main><button id="menu" title="Controlli (C)">☰</button><canvas id="atmosphere"></canvas><canvas id="c"></canvas><header>FUI / 3TERNITIES<small>ASI — PROCEDURAL MATTER / STUDY 07 — ROTATIONAL EQUILIBRIUM</small></header><footer><button id="pause">Pausa</button><label>Velocità <input id="speed" type="range" min="0.05" max="2" step="0.05" value="0.45"></label><label>Metamorfosi <input id="morph" type="range" min="0" max="1" step="0.01" value="0.75"></label><label>Temperatura <input id="heat" type="range" min="0" max="1.5" step="0.01" value="0.85"></label><label>Proiezione <input id="projection" type="range" min="0" max="1" step="0.01" value="0.85"></label><label>Simboli <input id="symbols" type="range" min="0" max="2" step="0.01" value="1.15"></label><button id="full">Schermo intero</button><a class="work-link" href="brezza/" aria-label="Vai all’opera brezza">brezza / 3TERNITIES</a></footer><div id="err"></div></main>
-<script src="engine.js"></script>
+<main class="gallery">
+  <header class="masthead">
+    <h1>3TERNITIES</h1>
+    <p>Egidio Casati</p>
+  </header>
+  <section class="works" aria-label="Artworks">
+    <a class="work" href="fui/" aria-label="View fui">
+      <figure>
+        <div class="art"><img src="fui/artwork.jpg" width="1199" height="1312" alt="A monumental marble face, alpine mountains and an ASI sculpture in a vast room." fetchpriority="high"></div>
+        <figcaption>fui</figcaption>
+      </figure>
+    </a>
+    <a class="work" href="winter-breeze/" aria-label="View winter breeze">
+      <figure>
+        <div class="art"><img src="winter-breeze/artwork.webp" width="1200" height="1600" alt="A bronze-coloured translucent curtain in front of a sunlit window." fetchpriority="high"></div>
+        <figcaption>winter breeze</figcaption>
+      </figure>
+    </a>
+  </section>
+</main>
 </body>
 </html>

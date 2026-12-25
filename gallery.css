@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--background:#111110;--foreground:#e9e6df;--muted:#a19c92}
+html,body{margin:0;min-height:100%;background:var(--background);color:var(--foreground)}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:400}
+.gallery{max-width:1220px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:clamp(34px,6.2vh,76px) clamp(22px,6.2vw,90px) clamp(40px,6vh,74px);display:flex;flex-direction:column;justify-content:center;gap:clamp(26px,5.1vh,60px)}
+.masthead{text-align:center}
+.masthead h1{font-size:clamp(25px,3.8vw,46px);font-weight:300;letter-spacing:.25em;margin:0;text-indent:.25em;line-height:1.2}
+.masthead p{font-size:clamp(13px,1.3vw,16px);font-weight:400;letter-spacing:.12em;color:var(--muted);margin:12px 0 0}
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(26px,5.5vw,70px);align-items:start}
+.work{min-width:0;display:block;color:var(--foreground);text-decoration:none;outline-offset:9px}
+.work figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:clamp(15px,2.4vh,24px)}
+.art{height:min(61vh,640px);height:min(61dvh,640px);width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.art img{height:100%;width:100%;object-fit:contain;display:block;transition:filter .25s ease,transform .35s ease}
+figcaption{font-size:clamp(18px,2vw,25px);font-weight:300;letter-spacing:.08em;text-align:center;line-height:1.35;color:#ddd9d2;transition:color .25s ease}
+.work:hover .art img{filter:brightness(1.05);transform:scale(1.012)}
+.work:hover figcaption,.work:focus-visible figcaption{color:#fff}
+.work:focus-visible{outline:1px solid #c5bdb0}
+@media(max-width:720px){
+ .gallery{justify-content:flex-start;padding:clamp(38px,7vh,60px) 25px 48px;gap:37px}
+ .works{grid-template-columns:minmax(0,1fr);gap:38px}
+ .work{max-width:460px;width:100%;margin-inline:auto}
+ .art{height:auto;overflow:visible}
+ .art img{width:100%;height:auto;max-height:none;object-fit:contain}
+ .work figure{gap:15px}
+}
+@media(prefers-reduced-motion:reduce){.art img,figcaption{transition:none}.work:hover .art img{transform:none}}
