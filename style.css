@@ -3,3 +3,5 @@
 body{height:100vh;height:100dvh;display:grid;place-items:center;background:#08090a}
 main{width:min(100vw,91.38719512vh);width:min(100vw,91.38719512dvh);height:auto;aspect-ratio:1199/1312;margin:0}
 @media (pointer:coarse){#menu{top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));min-width:44px;min-height:44px;opacity:.35}main.controls footer{position:fixed;bottom:max(8px,env(safe-area-inset-bottom));max-height:65dvh;overflow:auto;gap:12px}main.controls footer label{flex:1 1 140px}main.controls footer input{min-width:0;width:100%}}
+
+main.controls footer .work-link{color:#ddd;text-decoration:none;background:#27292a;border:1px solid #555;padding:8px 14px;border-radius:4px}main.controls footer .work-link:hover,main.controls footer .work-link:focus-visible{color:#fff;border-color:#aaa;text-decoration:underline}
