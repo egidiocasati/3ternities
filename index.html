@@ -35,7 +35,8 @@
 <meta name="twitter:description" content="A collection of living digital artworks by Egidio Casati.">
 <meta name="twitter:image" content="https://egidiocasati.github.io/3ternities/fui/social-preview.jpg">
 <link rel="canonical" href="https://egidiocasati.github.io/3ternities/">
-<link rel="stylesheet" href="gallery.css?v=gniniar">
+<link rel="stylesheet" href="gallery.css?v=carousel-1">
+<script defer src="gallery.js?v=carousel-1"></script>
 </head>
 <body>
 <main class="gallery">
@@ -43,85 +44,105 @@
     <h1>3TERNITIES</h1>
     <p>Egidio Casati</p>
   </header>
-  <section class="works" aria-label="Artworks">
-    <article class="work-item">
-      <a class="work" href="fui/" aria-label="View fui">
+  <section class="exhibition" aria-label="Artworks">
+    <div class="works" id="works">
+    <article class="work-item" data-title="fui">
+        <div class="work-body">
+          <a class="work" href="fui/" aria-label="View fui">
         <figure>
           <div class="art"><img src="fui/artwork.jpg" width="1199" height="1312" alt="A monumental marble face, alpine mountains and an ASI sculpture in a vast room." fetchpriority="high"></div>
-          <figcaption>fui</figcaption>
+          <figcaption><span>fui</span></figcaption>
         </figure>
       </a>
-      <details class="curatorial-note" name="curatorial-notes">
-        <summary aria-label="About the work: fui"><span>About the work</span><span class="note-toggle" aria-hidden="true"></span></summary>
-        <div class="note-copy" aria-labelledby="fui-curatorial-title">
+          <button type="button" class="about-button" aria-expanded="false" aria-controls="fui-note"><span>About the work</span><span class="note-toggle" aria-hidden="true"></span></button>
+        </div>
+        <aside class="curatorial-note" id="fui-note" aria-labelledby="fui-curatorial-title">
+          <div class="note-clip">
+            <div class="note-copy">
           <h2 id="fui-curatorial-title">Nature, Art, Information</h2>
           <p>The Latin word fui — ‘I was’ — evokes the fleeting condition of human existence in the presence of three possible forms of eternity: nature, art and information.</p>
           <p>Beyond the monumental marble face and the mountain landscape, a metallic entity undergoes continuous transformation. It represents artificial superintelligence: a form of existence no longer bound to the human body, yet conceived by human thought.</p>
           <p>The work reflects on what remains of humanity when its biological presence has disappeared, and on the possibility that transformation itself may be a form of permanence.</p>
         </div>
-      </details>
-    </article>
-    <article class="work-item">
-      <a class="work" href="winter-breeze/" aria-label="View winter breeze">
+          </div>
+        </aside>
+      </article>
+    <article class="work-item" data-title="winter breeze">
+        <div class="work-body">
+          <a class="work" href="winter-breeze/" aria-label="View winter breeze">
         <figure>
-          <div class="art"><img src="winter-breeze/artwork.webp" width="1200" height="1600" alt="A bronze-coloured translucent curtain in front of a sunlit window." fetchpriority="high"></div>
-          <figcaption>winter breeze</figcaption>
+          <div class="art"><img src="winter-breeze/artwork.webp" width="1200" height="1600" alt="A bronze-coloured translucent curtain in front of a sunlit window." loading="eager" fetchpriority="low"></div>
+          <figcaption><span>winter breeze</span></figcaption>
         </figure>
       </a>
-      <details class="curatorial-note" name="curatorial-notes">
-        <summary aria-label="About the work: winter breeze"><span>About the work</span><span class="note-toggle" aria-hidden="true"></span></summary>
-        <div class="note-copy" aria-labelledby="winter-breeze-curatorial-title">
+          <button type="button" class="about-button" aria-expanded="false" aria-controls="winter-breeze-note"><span>About the work</span><span class="note-toggle" aria-hidden="true"></span></button>
+        </div>
+        <aside class="curatorial-note" id="winter-breeze-note" aria-labelledby="winter-breeze-curatorial-title">
+          <div class="note-clip">
+            <div class="note-copy">
           <h2 id="winter-breeze-curatorial-title">The quiet passage of time</h2>
           <p>An ordinary photograph becomes a living fragment of time. A translucent curtain moves almost imperceptibly in a winter breeze, while the changing position of the sun alters the geometry of the shadows on the building opposite.</p>
           <p>Nothing extraordinary happens. Yet the image is never entirely still.</p>
           <p>The work invites the observer to rediscover the significance of the seemingly insignificant: the passage of time, the fragility of the present and the silent beauty of a moment that cannot be repeated.</p>
         </div>
-      </details>
-    </article>
-    <article class="work-item">
-      <a class="work" href="10-80/" aria-label="View 10 to the power of 80">
+          </div>
+        </aside>
+      </article>
+    <article class="work-item" data-title="10 to the power of 80">
+        <div class="work-body">
+          <a class="work" href="10-80/" aria-label="View 10 to the power of 80">
         <figure>
-          <div class="art"><img src="10-80/artwork.jpg" width="1200" height="1200" alt="A luminous sphere inscribed with coloured geometric glyphs, chords and a pulsating nucleus." fetchpriority="high"></div>
-          <figcaption>10<sup>80</sup></figcaption>
+          <div class="art"><img src="10-80/artwork.jpg" width="1200" height="1200" alt="A luminous sphere inscribed with coloured geometric glyphs, chords and a pulsating nucleus." loading="eager" fetchpriority="low"></div>
+          <figcaption><span>10<sup>80</sup></span></figcaption>
         </figure>
       </a>
-      <details class="curatorial-note" name="curatorial-notes">
-        <summary aria-label="About the work: 10 to the power of 80"><span>About the work</span><span class="note-toggle" aria-hidden="true"></span></summary>
-        <div class="note-copy" aria-labelledby="10-80-curatorial-title">
+          <button type="button" class="about-button" aria-expanded="false" aria-controls="10-80-note"><span>About the work</span><span class="note-toggle" aria-hidden="true"></span></button>
+        </div>
+        <aside class="curatorial-note" id="10-80-note" aria-labelledby="10-80-curatorial-title">
+          <div class="note-clip">
+            <div class="note-copy">
           <h2 id="10-80-curatorial-title">Naming the unimaginable</h2>
           <p>The title refers to an estimate of the order of magnitude of the number of atoms in the observable universe. The work begins with a conceptual question: what if every one of them could be given a unique, pronounceable name?</p>
           <p>A mathematical system constructs 10⁸⁰ distinct names using forty syllables drawn from an alphabet of one hundred sounds. Each syllable is associated with a colour and a symbol. As the name is proclaimed, its sequence takes shape on a rotating sphere, forming a unique spatial constellation.</p>
           <p>Rather than identifying physical atoms, the work gives an abstract identity to each possible member of this immense enumeration, confronting the human finitude of time with the almost inconceivable scale of matter.</p>
         </div>
-      </details>
-    </article>
-    <article class="work-item">
-      <a class="work work-gtw" href="global-thermonuclear-war/" aria-label="View global thermonuclear war">
+          </div>
+        </aside>
+      </article>
+    <article class="work-item" data-title="global thermonuclear war">
+        <div class="work-body">
+          <a class="work work-gtw" href="global-thermonuclear-war/" aria-label="View global thermonuclear war">
         <figure>
-          <div class="art"><img src="global-thermonuclear-war/artwork.jpg" width="1200" height="1200" alt="A green phosphor world map displayed on a retro strategic simulation terminal." loading="eager"></div>
-          <figcaption>global thermonuclear war</figcaption>
+          <div class="art"><img src="global-thermonuclear-war/artwork.jpg" width="1200" height="1200" alt="A green phosphor world map displayed on a retro strategic simulation terminal." loading="eager" fetchpriority="low"></div>
+          <figcaption><span>global thermonuclear war</span></figcaption>
         </figure>
       </a>
-      <details class="curatorial-note" name="curatorial-notes">
-        <summary aria-label="About the work: global thermonuclear war"><span>About the work</span><span class="note-toggle" aria-hidden="true"></span></summary>
-        <div class="note-copy" aria-labelledby="global-thermonuclear-war-curatorial-title">
+          <button type="button" class="about-button" aria-expanded="false" aria-controls="global-thermonuclear-war-note"><span>About the work</span><span class="note-toggle" aria-hidden="true"></span></button>
+        </div>
+        <aside class="curatorial-note" id="global-thermonuclear-war-note" aria-labelledby="global-thermonuclear-war-curatorial-title">
+          <div class="note-clip">
+            <div class="note-copy">
           <h2 id="global-thermonuclear-war-curatorial-title">The impossibility of victory</h2>
           <p>Inspired by the philosophical premise of the 1983 film WarGames, the work places a human player in opposition to a computer intelligence within a fictional simulation of global confrontation.</p>
           <p>Incomplete information, unexpected geopolitical events and reciprocal decisions gradually transform the balance between competition and collective survival.</p>
           <p>The apparent objective is to prevail over the opponent. The deeper question is whether victory can retain any meaning when its pursuit threatens the very conditions of existence. The artwork becomes complete through the moral and strategic choices of its participant.</p>
         </div>
-      </details>
-    </article>
-    <article class="work-item">
-      <a class="work" href="gniniar/" aria-label="View gniniar">
+          </div>
+        </aside>
+      </article>
+    <article class="work-item" data-title="gniniar">
+        <div class="work-body">
+          <a class="work" href="gniniar/" aria-label="View gniniar">
         <figure>
-          <div class="art"><img src="gniniar/artwork.webp" width="2048" height="1365" alt="Illuminated buildings reflected in a puddle between dark wet cobblestones at night." loading="eager"></div>
-          <figcaption>gniniar</figcaption>
+          <div class="art"><img src="gniniar/artwork.webp" width="2048" height="1365" alt="Illuminated buildings reflected in a puddle between dark wet cobblestones at night." loading="eager" fetchpriority="low"></div>
+          <figcaption><span>gniniar</span></figcaption>
         </figure>
       </a>
-      <details class="curatorial-note" name="curatorial-notes">
-        <summary aria-label="About the work: gniniar"><span>About the work</span><span class="note-toggle" aria-hidden="true"></span></summary>
-        <div class="note-copy" aria-labelledby="gniniar-curatorial-title">
+          <button type="button" class="about-button" aria-expanded="false" aria-controls="gniniar-note"><span>About the work</span><span class="note-toggle" aria-hidden="true"></span></button>
+        </div>
+        <aside class="curatorial-note" id="gniniar-note" aria-labelledby="gniniar-curatorial-title">
+          <div class="note-clip">
+            <div class="note-copy">
           <h2 id="gniniar-curatorial-title">gniniar</h2>
           <p>When power no longer needs to conceal its lies, but can openly contradict reality without consequence, truth itself becomes reversible.</p>
           <p>In <em>gniniar</em>, rain rises towards the sky. This reversal of a natural phenomenon becomes a metaphor for the systematic inversion of reality by political leaders: while bombs continue to fall, the narratives that justify them flow in the opposite direction.</p>
@@ -130,8 +151,16 @@
           <p>Everything is moving backwards.</p>
           <p>Except the violence.</p>
         </div>
-      </details>
-    </article>
+          </div>
+        </aside>
+      </article>
+    </div>
+    <nav class="exhibition-controls" aria-label="Gallery navigation">
+      <button type="button" id="previous" class="direction" aria-label="Previous artwork" title="Previous artwork"><span aria-hidden="true">←</span></button>
+      <button type="button" id="playback" class="playback" aria-label="Pause automatic rotation">Pause</button>
+      <button type="button" id="next" class="direction" aria-label="Next artwork" title="Next artwork"><span aria-hidden="true">→</span></button>
+    </nav>
+    <p id="gallery-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
   </section>
 </main>
 </body>

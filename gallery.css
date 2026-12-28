@@ -1,77 +1,74 @@
 *{box-sizing:border-box}
-:root{color-scheme:dark;--background:#111110;--foreground:#e9e6df;--muted:#a19c92}
+:root{color-scheme:dark;--background:#111110;--foreground:#e9e6df;--muted:#a19c92;--hairline:#393832;--ease:cubic-bezier(.22,.75,.22,1)}
 html,body{margin:0;min-height:100%;background:var(--background);color:var(--foreground)}
 body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:400}
-.gallery{max-width:1220px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:clamp(34px,6.2vh,76px) clamp(22px,6.2vw,90px) clamp(40px,6vh,74px);display:flex;flex-direction:column;justify-content:center;gap:clamp(26px,5.1vh,60px)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+button:focus-visible,a:focus-visible{outline:1px solid #c5bdb0;outline-offset:5px}
+.gallery{--art-height:clamp(225px,58vh,680px);--note-width:clamp(300px,32vw,435px);width:min(100%,1400px);min-height:100vh;min-height:100svh;margin:0 auto;padding:clamp(23px,4.7vh,65px) clamp(20px,5.2vw,72px);display:flex;flex-direction:column;justify-content:center;gap:clamp(19px,3.8vh,48px)}
+@supports(height:1svh){.gallery{--art-height:clamp(225px,58svh,680px)}}
 .masthead{text-align:center}
 .masthead h1{font-size:clamp(25px,3.8vw,46px);font-weight:300;letter-spacing:.25em;margin:0;text-indent:.25em;line-height:1.2}
 .masthead p{font-size:clamp(13px,1.3vw,16px);font-weight:400;letter-spacing:.12em;color:var(--muted);margin:12px 0 0}
-.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:clamp(26px,5.5vw,70px);align-items:start}
-.work{min-width:0;display:block;color:var(--foreground);text-decoration:none;outline-offset:9px}
-.work figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:clamp(15px,2.4vh,24px)}
-.art{height:min(61vh,640px);height:min(61dvh,640px);width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.art img{height:100%;width:100%;object-fit:contain;display:block;transition:filter .25s ease,transform .35s ease}
-figcaption{font-size:clamp(22px,2.4vw,30px);font-weight:300;letter-spacing:.25em;text-indent:.25em;text-align:center;line-height:1.2;color:var(--foreground);transition:color .25s ease}
-.work:hover .art img{filter:brightness(1.05);transform:scale(1.012)}
-.work:hover figcaption,.work:focus-visible figcaption{color:#fff}
-.work:focus-visible{outline:1px solid #c5bdb0}
-@media(max-width:720px){
- .gallery{justify-content:flex-start;padding:clamp(38px,7vh,60px) 25px 48px;gap:37px}
- .works{grid-template-columns:minmax(0,1fr);gap:38px}
- .work{max-width:460px;width:100%;margin-inline:auto}
- .art{height:auto;overflow:visible}
- .art img{width:100%;height:auto;max-height:none;object-fit:contain}
- .work figure{gap:15px}
-}
-@media(prefers-reduced-motion:reduce){.art img,figcaption{transition:none}.work:hover .art img{transform:none}}
-
+.exhibition{min-width:0;width:100%}
+.works{display:grid;gap:38px;min-width:0;position:relative;isolation:isolate;touch-action:pan-y}
+.work-item{min-width:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:18px}
+.work-body{min-width:0;display:flex;flex-direction:column;align-items:center}
+.work{display:block;color:var(--foreground);text-decoration:none;width:100%;min-width:0;outline-offset:6px}
+.work figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.1vh,22px)}
+.art{width:100%;height:auto;max-height:var(--art-height);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.art img{display:block;width:auto;max-width:100%;height:auto;max-height:var(--art-height);object-fit:contain;user-select:none;-webkit-user-drag:none}
+figcaption{font-size:clamp(22px,2.4vw,30px);font-weight:300;letter-spacing:.25em;text-indent:.25em;text-align:center;line-height:1.25;color:var(--foreground);max-width:100%;padding-inline:.25em;overflow-wrap:normal;text-wrap:balance;transition:color .25s ease}
 figcaption sup{font-size:.57em;vertical-align:super;letter-spacing:.05em}
-
-/* Five-work catalogue: preserve the shared title system and artwork proportions. */
-@media (min-width:721px){.works{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(35px,5vw,68px)}}
-@media (min-width:1050px){.gallery{max-width:1500px;padding-inline:clamp(36px,4.5vw,75px)}.works{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,48px)}}
-@media (min-width:1280px){.works{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:clamp(21px,2.1vw,36px)}}
-
-/* Curatorial notes: flat, native disclosure controls independent of artwork links. */
-.work-item{min-width:0;width:100%;display:flex;flex-direction:column}
-.curatorial-note{width:100%;margin-top:16px;border-top:1px solid #393832;border-bottom:1px solid #393832;color:var(--muted)}
-.curatorial-note summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;min-height:44px;font-size:12px;font-weight:400;letter-spacing:.045em;line-height:1.35;cursor:pointer;user-select:none;transition:color .2s ease}
-.curatorial-note summary::-webkit-details-marker{display:none}
-.curatorial-note summary::marker{content:""}
-.curatorial-note summary:hover,.curatorial-note[open] summary{color:var(--foreground)}
-.curatorial-note summary:focus-visible{outline:1px solid #c5bdb0;outline-offset:4px}
-.note-toggle{position:relative;width:12px;height:12px;flex:none;color:inherit}
-.note-toggle::before,.note-toggle::after{content:"";position:absolute;left:0;top:50%;width:12px;height:1px;background:currentColor;transform:translateY(-50%)}
-.note-toggle::after{transform:translateY(-50%) rotate(90deg)}
-.curatorial-note[open] .note-toggle::after{display:none}
-.note-copy{padding:3px 0 15px;overflow-wrap:break-word}
-.note-copy h2{color:var(--foreground);font-size:15px;line-height:1.4;font-weight:400;font-style:italic;letter-spacing:0;margin:0 0 13px}
-.note-copy p{color:#c3bfb6;font-size:14px;line-height:1.65;font-weight:400;letter-spacing:0;margin:0 0 12px;text-align:left}
+.work:hover figcaption,.work:focus-visible figcaption{color:white}
+/* Without JS, all works, links and curatorial texts remain readable. */
+.about-button,.exhibition-controls{display:none}
+.curatorial-note{color:var(--muted);width:100%;min-width:0}
+.note-copy{max-width:620px;margin-inline:auto;padding:12px 0 0;border-top:1px solid var(--hairline);overflow-wrap:break-word}
+.note-copy h2{color:var(--foreground);font-size:clamp(17px,1.5vw,20px);line-height:1.4;font-weight:400;font-style:italic;letter-spacing:0;margin:0 0 18px}
+.note-copy p{color:#c3bfb6;font-size:clamp(14px,1.08vw,16px);line-height:1.7;font-weight:400;letter-spacing:0;margin:0 0 14px;text-align:left}
 .note-copy p:last-child{margin-bottom:0}
-@media(max-width:720px){.work-item{max-width:460px;margin-inline:auto}.curatorial-note{margin-top:13px}.note-copy p{font-size:15px;line-height:1.7}}
-@media(prefers-reduced-motion:reduce){.curatorial-note summary{transition:none}}
-
-/* Shared title typography and row alignment. The long title never changes
-   the font or the position of the neighbouring curatorial controls. */
-.work figcaption{max-width:100%;text-wrap:balance;overflow-wrap:normal}
-@media (min-width:1280px){
- .work figcaption{font-size:clamp(20px,1.55vw,26px);letter-spacing:.13em;text-indent:.13em}
+/* The deck overlaps only after enhancement; real links remain server-rendered. */
+.carousel-ready .works{gap:0;align-items:start}
+.carousel-ready .work-item{grid-area:1/1;align-self:start;gap:0;opacity:0;visibility:hidden;pointer-events:none;z-index:0;transition:opacity .85s var(--ease),visibility 0s linear .85s}
+.carousel-ready .work-item.is-active{opacity:1;visibility:visible;pointer-events:auto;z-index:1;transition:opacity .85s var(--ease),visibility 0s}
+.carousel-ready:not(.carousel-animated) .work-item{transition:none!important}
+.carousel-ready .art{height:var(--art-height);max-height:none}
+.carousel-ready .art img{width:100%;height:100%;max-height:none;object-fit:contain}
+.carousel-ready figcaption{display:flex;align-items:center;justify-content:center;min-block-size:2.5em}
+.carousel-ready .about-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:8px 10px;color:var(--muted);font-size:12px;font-weight:400;letter-spacing:.045em;line-height:1.2;transition:color .2s ease}
+.about-button:hover,.about-button[aria-expanded=true]{color:var(--foreground)}
+.note-toggle{position:relative;width:11px;height:11px;flex:none;color:inherit}
+.note-toggle::before,.note-toggle::after{content:"";position:absolute;left:0;top:50%;width:11px;height:1px;background:currentColor;transform:translateY(-50%);transition:transform .25s ease}
+.note-toggle::after{transform:translateY(-50%) rotate(90deg)}
+.about-button[aria-expanded=true] .note-toggle::after{transform:translateY(-50%) rotate(0)}
+.carousel-ready .curatorial-note{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;pointer-events:none;transition:grid-template-rows .55s var(--ease),opacity .35s ease,visibility 0s linear .55s}
+.carousel-ready .note-clip{min-height:0;overflow:hidden}
+.carousel-ready .is-expanded .is-active .curatorial-note{grid-template-rows:1fr;visibility:visible;opacity:1;pointer-events:auto;transition:grid-template-rows .55s var(--ease),opacity .45s ease .14s,visibility 0s}
+.carousel-ready .note-copy{margin-top:12px;padding:22px 0 8px}
+/* Desktop: stable hover boundary across the art and curatorial panel. */
+@media (min-width:900px){
+ .carousel-ready .work-item{grid-template-columns:minmax(0,1fr) 0px;column-gap:0;align-items:center;transition:opacity .85s var(--ease),visibility 0s linear .85s,grid-template-columns .65s var(--ease),column-gap .65s var(--ease)}
+ .carousel-ready .work-item.is-active{transition:opacity .85s var(--ease),visibility 0s,grid-template-columns .65s var(--ease),column-gap .65s var(--ease)}
+ .carousel-ready .art img{transition:transform .65s var(--ease)}
+ .carousel-ready .works.is-expanded .is-active .art img{transform:scale(.95)}
+ .carousel-ready .works.is-expanded .work-item.is-active{grid-template-columns:minmax(0,1fr) var(--note-width);column-gap:clamp(28px,4vw,70px)}
+ .carousel-ready .curatorial-note{display:block;max-height:calc(var(--art-height) + 60px);overflow:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
+ .carousel-ready .note-clip{width:var(--note-width);max-height:calc(var(--art-height) + 60px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#555149 transparent}
+ .carousel-ready .note-copy{width:var(--note-width);max-width:none;margin:0;padding:10px 12px 12px 0;border:0}
+ .carousel-ready .is-expanded .is-active .curatorial-note{transition:opacity .5s ease .14s,visibility 0s;visibility:visible;opacity:1;pointer-events:auto}
 }
-@media (min-width:721px){
- /* Fallback for older browsers: reserve up to three lines for every caption. */
- .work figure figcaption{min-block-size:3.6em;align-content:center}
- @supports (grid-template-rows:subgrid){
-  .works{row-gap:16px}
-  .work-item{display:grid;grid-template-rows:subgrid;grid-row:span 2;align-self:stretch;row-gap:16px}
-  .work-item .work{min-height:0;align-self:stretch}
-  .work-item .work figure{height:100%}
-  .work-item .work figcaption{flex:1 0 auto;min-block-size:0;align-content:center}
-  .work-item .curatorial-note{margin-top:0;align-self:start}
- }
+.carousel-ready .exhibition-controls{display:flex;align-items:center;justify-content:center;gap:15px;margin-top:clamp(6px,1.4vh,18px)}
+.exhibition-controls button{display:inline-grid;place-items:center;min-width:44px;min-height:44px;padding:7px;color:var(--muted);font-size:13px;letter-spacing:.055em;transition:color .2s ease}
+.exhibition-controls .direction{font-size:22px;font-weight:300;line-height:1}
+.exhibition-controls .playback{min-width:64px;font-size:12px;letter-spacing:.08em}
+.exhibition-controls button:hover{color:var(--foreground)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:899px){
+ .gallery{--art-height:clamp(205px,54vh,575px);padding:clamp(22px,4.3vh,42px) clamp(16px,5vw,38px) 25px;gap:clamp(17px,3.2vh,34px)}
+ @supports(height:1svh){.gallery{--art-height:clamp(205px,54svh,575px)}}
+ .carousel-ready .note-copy{max-width:600px;margin-inline:auto;padding:20px 2px 6px}
+ .note-copy p{font-size:15px;line-height:1.7}
+ .carousel-ready figcaption{font-size:clamp(20px,4.8vw,28px);letter-spacing:.18em;text-indent:.18em;min-block-size:2.5em}
 }
-@media (min-width:721px) and (max-width:1049px){
- @supports (grid-template-rows:subgrid){.work-item:nth-child(-n+4){padding-bottom:22px}}
-}
-@media (min-width:1050px) and (max-width:1279px){
- @supports (grid-template-rows:subgrid){.work-item:nth-child(-n+3){padding-bottom:22px}}
-}
+@media(max-height:490px) and (orientation:landscape){.gallery{--art-height:clamp(150px,55vh,310px);padding-block:20px;gap:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
