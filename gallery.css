@@ -27,9 +27,10 @@ figcaption{font-size:clamp(22px,2.4vw,30px);font-weight:300;letter-spacing:.25em
 
 figcaption sup{font-size:.57em;vertical-align:super;letter-spacing:.05em}
 
-/* Four-work catalogue: retain the existing typography and image treatment. */
+/* Five-work catalogue: preserve the shared title system and artwork proportions. */
 @media (min-width:721px){.works{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(35px,5vw,68px)}}
-@media (min-width:1150px){.gallery{max-width:1500px;padding-inline:clamp(36px,4.5vw,75px)}.works{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,48px)}}
+@media (min-width:1050px){.gallery{max-width:1500px;padding-inline:clamp(36px,4.5vw,75px)}.works{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,48px)}}
+@media (min-width:1280px){.works{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:clamp(21px,2.1vw,36px)}}
 
 /* Curatorial notes: flat, native disclosure controls independent of artwork links. */
 .work-item{min-width:0;width:100%;display:flex;flex-direction:column}
@@ -53,8 +54,8 @@ figcaption sup{font-size:.57em;vertical-align:super;letter-spacing:.05em}
 /* Shared title typography and row alignment. The long title never changes
    the font or the position of the neighbouring curatorial controls. */
 .work figcaption{max-width:100%;text-wrap:balance;overflow-wrap:normal}
-@media (min-width:1150px){
- .work figcaption{font-size:clamp(20px,1.75vw,26px);letter-spacing:.15em;text-indent:.15em}
+@media (min-width:1280px){
+ .work figcaption{font-size:clamp(20px,1.55vw,26px);letter-spacing:.13em;text-indent:.13em}
 }
 @media (min-width:721px){
  /* Fallback for older browsers: reserve up to three lines for every caption. */
@@ -68,6 +69,9 @@ figcaption sup{font-size:.57em;vertical-align:super;letter-spacing:.05em}
   .work-item .curatorial-note{margin-top:0;align-self:start}
  }
 }
-@media (min-width:721px) and (max-width:1149px){
- @supports (grid-template-rows:subgrid){.work-item:nth-child(-n+2){padding-bottom:22px}}
+@media (min-width:721px) and (max-width:1049px){
+ @supports (grid-template-rows:subgrid){.work-item:nth-child(-n+4){padding-bottom:22px}}
+}
+@media (min-width:1050px) and (max-width:1279px){
+ @supports (grid-template-rows:subgrid){.work-item:nth-child(-n+3){padding-bottom:22px}}
 }

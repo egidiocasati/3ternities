@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11110e">
+<title>gniniar / 3TERNITIES</title>
+<meta name="description" content="A living digital artwork by Egidio Casati. Rain rises towards the sky while human shadows pass, undisturbed: a meditation on the inversion of truth.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="gniniar / 3TERNITIES">
+<meta property="og:description" content="Everything is moving backwards. Except the violence.">
+<meta property="og:url" content="https://egidiocasati.github.io/3ternities/gniniar/">
+<meta property="og:image" content="https://egidiocasati.github.io/3ternities/gniniar/artwork.webp">
+<meta property="og:image:width" content="2048">
+<meta property="og:image:height" content="1365">
+<meta property="og:image:alt" content="Buildings reflected in a puddle between dark wet cobblestones at night.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="gniniar / 3TERNITIES">
+<meta name="twitter:description" content="Everything is moving backwards. Except the violence.">
+<meta name="twitter:image" content="https://egidiocasati.github.io/3ternities/gniniar/artwork.webp">
+<link rel="canonical" href="https://egidiocasati.github.io/3ternities/gniniar/">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#10100f;--fg:#e4e0d7;--muted:#a19c90;--line:#393831}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:300}
+body{min-height:100svh}
+button,input{font:inherit}
+button{color:inherit;cursor:pointer;background:none;border:0;padding:8px 4px;line-height:1.2;font-size:12px;letter-spacing:.07em}
+button:hover{color:white}button:focus-visible,input:focus-visible,summary:focus-visible{outline:1px solid #d7d0bc;outline-offset:4px}
+main{width:min(100%,1800px);min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:auto;padding:clamp(14px,4vw,36px);gap:18px}
+.stage{position:relative;isolation:isolate;width:min(100%,calc((100svh - 126px)*1.5));aspect-ratio:2048/1365;overflow:hidden;background:#15140d;box-shadow:0 12px 65px #0005}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.stage canvas{opacity:0;transition:opacity .55s ease}.stage canvas.ready{opacity:1}.stage canvas[hidden]{display:none}
+footer{width:min(100%,calc((100svh - 126px)*1.5));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+h1{font-size:clamp(21px,3vw,34px);line-height:1;font-weight:300;letter-spacing:.21em;text-indent:.21em;margin:0;text-align:center}
+.actions{justify-self:end;display:flex;gap:12px;align-items:center}.actions button{white-space:nowrap;color:var(--muted)}
+#sound[aria-pressed="true"]{color:#e4e0d7}#sound:disabled{opacity:.55;cursor:default}
+.audio-credit{width:100%;margin:0;text-align:right;font-size:10px;color:var(--muted);line-height:1.4}
+@media(max-width:420px){.actions{flex-wrap:wrap;justify-content:flex-end;column-gap:7px;row-gap:0}.actions button{padding:5px 3px}.audio-credit{text-align:left}}
+.spacer{min-width:0}details{width:min(100%,calc((100svh - 126px)*1.5));color:var(--muted);font-size:12px;position:relative}
+details summary{display:none}.panel{padding:10px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:flex-end}
+.panel label{display:flex;gap:9px;align-items:center;font-size:11px;letter-spacing:.04em}
+.panel label span{width:3ch;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:115px;accent-color:#c5baa0;height:18px}
+.note{font-size:11px;line-height:1.5;color:var(--muted);text-align:left;max-width:29em;margin:0 auto 0 0}
+#status{position:absolute;top:10px;left:12px;color:#ded6ba;font-size:11px;background:#14120db3;padding:6px 9px;max-width:90%;pointer-events:none}
+#status[hidden]{display:none}
+@media(max-width:680px){main{padding:16px 12px;gap:13px}.stage,footer,details{width:100%}footer{grid-template-columns:1fr auto;gap:6px}h1{text-align:left;letter-spacing:.16em;text-indent:0}.spacer{display:none}.actions{gap:9px}button{font-size:11px}.panel{justify-content:flex-start;gap:13px}.note{width:100%;max-width:none}.panel label{min-width:135px}input[type=range]{width:91px}}
+@media(prefers-reduced-motion:reduce){.stage canvas{transition:none}}
+.gallery-return{justify-self:start;color:var(--muted);font-size:11px;letter-spacing:.13em;text-decoration:none;padding:8px 0;white-space:nowrap}
+.gallery-return:hover{color:var(--fg)}.gallery-return:focus-visible{outline:1px solid #d7d0bc;outline-offset:4px}
+@media(max-width:680px){.gallery-return{grid-column:1/-1;order:3;padding:3px 0}}
+</style>
+</head>
+<body>
+<main>
+ <div class="stage" id="stage">
+  <img id="photo" alt="Illuminated buildings reflected in a puddle between dark wet cobblestones at night." src="artwork.webp">
+  <canvas id="canvas" aria-label="Reverse rain animation: ripples converge into upward-rising drops while reflected pedestrians walk across the water."></canvas>
+  <canvas id="fallback" hidden aria-hidden="true"></canvas>
+  <div id="status" hidden role="status"></div>
+ </div>
+ <footer><a class="gallery-return" href="../" aria-label="Return to the 3TERNITIES gallery">3TERNITIES</a><h1>gniniar</h1><div class="actions"><button id="pause" aria-pressed="false">Pause</button><button id="sound" aria-pressed="false" title="Enable the reversed soundtrack">Sound off</button><button id="settings" aria-expanded="false" aria-controls="panel">Controls</button><button id="fullscreen" aria-label="Enter fullscreen">Fullscreen</button></div></footer>
+ <details id="panel"><summary>Controls</summary><div class="panel">
+  <p class="note">Two directions of time. Rain returns to the sky; the people continue walking. Click the water to isolate one drop.</p>
+  <label>Rain <input id="rain" type="range" min="0" max="1.5" step=".05" value="0.65"><span id="rainValue">65%</span></label>
+  <label>Ripples <input id="ripples" type="range" min="0.35" max="1.8" step=".05" value="1"><span id="ripplesValue">100%</span></label>
+  <label>Reflections <input id="figures" type="range" min="0" max="1" step=".05" value=".75"><span id="figuresValue">75%</span></label>
+  <label>Speed <input id="speed" type="range" min=".25" max="1.8" step=".05" value="1"><span id="speedValue">1×</span></label>
+  <label>Volume <input id="volume" type="range" min="0" max="1" step=".05" value=".55"><span id="volumeValue">55%</span></label>
+  <p class="audio-credit">Supertramp · It’s Raining Again · reversed excerpt</p>
+ </div></details>
+</main>
+<script>
+"use strict";
+const W=2048,H=1365,COUNT=14;
+const $=id=>document.getElementById(id);
+const photo=$("photo"),canvas=$("canvas"),fallback=$("fallback");
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const smooth=(a,b,x)=>{const u=clamp((x-a)/(b-a),0,1);return u*u*(3-2*u)};
+const rand=(a,b)=>a+(b-a)*Math.random();
+const maskPolygons=[
+ // The large continuous puddle, traced in the coordinates of the supplied photograph.
+ [[0,771],[70,766],[151,749],[189,728],[203,682],[204,629],[211,594],[257,555],[326,532],[405,506],[468,480],[520,468],[581,465],[641,455],[698,450],[749,437],[800,419],[838,396],[866,381],[946,365],[1011,351],[1094,357],[1146,374],[1155,402],[1110,440],[1096,456],[1106,475],[1150,480],[1199,493],[1255,501],[1310,514],[1342,523],[1370,542],[1351,570],[1332,599],[1329,619],[1385,634],[1421,658],[1431,693],[1424,732],[1396,761],[1434,774],[1514,774],[1568,777],[1630,782],[1710,785],[1770,793],[1811,807],[1846,830],[1884,852],[1937,859],[2000,870],[2048,881],[2048,1365],[0,1365]],
+ // Thin channels in the upper, more distant stones; only very subtle water motion.
+ [[146,286],[246,282],[305,297],[335,315],[281,327],[229,342],[171,354],[135,337],[126,309]],
+ [[1538,241],[1670,230],[1699,228],[1761,232],[1858,241],[1933,260],[1884,270],[1801,270],[1717,263],[1629,268],[1550,270]]
+];
+const stoneHoles=[
+ [[0,786],[59,787],[123,806],[166,841],[162,895],[132,951],[95,980],[0,1016]],
+ [[166,798],[211,764],[269,746],[332,730],[402,724],[476,726],[557,736],[619,749],[678,766],[731,785],[754,811],[733,840],[690,871],[627,902],[566,909],[499,918],[427,925],[348,916],[284,899],[229,872],[184,842]],
+ [[0,1051],[29,1039],[72,1044],[95,1064],[62,1096],[0,1108]],
+ [[157,989],[211,982],[257,994],[268,1010],[240,1021],[189,1014]],
+ [[416,1137],[453,1124],[490,1131],[536,1144],[516,1166],[470,1174],[424,1161]],
+ [[326,1253],[371,1243],[403,1251],[411,1270],[376,1288],[329,1285],[298,1275]],
+ [[1385,795],[1420,789],[1431,807],[1415,823],[1381,820]],
+ [[1173,786],[1196,784],[1204,794],[1190,803],[1172,800]],
+ [[0,1302],[109,1307],[157,1345],[218,1365],[0,1365]]
+];
+function polygon(c,points){c.beginPath();for(let i=0;i<points.length;i++){const [x,y]=points[i];i?c.lineTo(x,y):c.moveTo(x,y)}c.closePath();}
+function makeCanvas(w,h){const c=document.createElement("canvas");c.width=w;c.height=h;return c}
+function makeMask(){
+ const sharp=makeCanvas(W,H),q=sharp.getContext("2d");q.fillStyle="#000";q.fillRect(0,0,W,H);q.fillStyle="#fff";for(const p of maskPolygons){polygon(q,p);q.fill()} q.fillStyle="#000";for(const p of stoneHoles){polygon(q,p);q.fill()}
+ const result=makeCanvas(W,H),ctx=result.getContext("2d");ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);ctx.filter="blur(3px)";ctx.drawImage(sharp,0,0);ctx.filter="none";return result;
+}
+const mask=makeMask(),maskContext=mask.getContext("2d"),maskImage=maskContext.getImageData(0,0,W,H),maskPixels=maskImage.data;
+// Distance to the shore: the optical field gradually loses amplitude near
+// solid surfaces rather than dragging a cobblestone into the reflection.
+function buildShoreDistance(){
+ const n=W*H,d=new Float32Array(n);
+ for(let i=0;i<n;i++)d[i]=maskPixels[i*4]>200?120:0;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const i=y*W+x;
+  if(x)d[i]=Math.min(d[i],d[i-1]+1);
+  if(y){d[i]=Math.min(d[i],d[i-W]+1);if(x)d[i]=Math.min(d[i],d[i-W-1]+1.414);if(x<W-1)d[i]=Math.min(d[i],d[i-W+1]+1.414);}
+ }
+ for(let y=H-1;y>=0;y--)for(let x=W-1;x>=0;x--){
+  const i=y*W+x;
+  if(x<W-1)d[i]=Math.min(d[i],d[i+1]+1);
+  if(y<H-1){d[i]=Math.min(d[i],d[i+W]+1);if(x)d[i]=Math.min(d[i],d[i+W-1]+1.414);if(x<W-1)d[i]=Math.min(d[i],d[i+W+1]+1.414);}
+  maskPixels[i*4+1]=Math.round(255*Math.min(120,d[i])/120);
+ }
+ maskContext.putImageData(maskImage,0,0);
+}
+buildShoreDistance();
+function waterAt(x,y){x=clamp(Math.round(x),0,W-1);y=clamp(Math.round(y),0,H-1);return maskPixels[(y*W+x)*4]>225;}
+function newEvent(start){
+ for(let tries=0;tries<90;tries++){
+  // Bias several impacts towards the architectural reflection, where the
+  // changing water normals move recognisable details, not just a flat colour.
+  const detailed=Math.random()<.75,x=detailed?rand(310,1330):rand(35,W-30),y=detailed?rand(500,1000):rand(467,H-30);
+  if(waterAt(x,y)&&waterAt(x-16,y)&&waterAt(x+16,y)&&waterAt(x,y-10)&&waterAt(x,y+10)){
+   const perspective=.62+.65*smooth(450,1365,y);
+   return {x,y,start,duration:rand(1.05,1.55),radius:rand(140,210)*perspective,id:Math.random()};
+  }
+ }
+ return {x:1120,y:1100,start,duration:1.35,radius:155,id:Math.random()};
+}
+let rainEvents=Array.from({length:COUNT},(_,i)=>newEvent(rand(-1.35,1.7)));
+let solo=null;
+const eventsData=new Float32Array(COUNT*4);
+function updateEvents(t,density){
+ // Rain density changes how many events occur, not the strength of a drop.
+ // An isolated ripple can be inspected with a click without changing rain settings.
+ if(solo){
+  const f=(t-solo.start)/solo.duration;
+  if(f>1.42){solo=null;rainEvents=Array.from({length:COUNT},()=>newEvent(t+rand(.15,2.1)));}
+  else{
+   eventsData.fill(0);for(let i=0;i<COUNT;i++)eventsData[i*4+2]=-1;
+   eventsData[0]=solo.x/W;eventsData[1]=solo.y/H;eventsData[2]=f;eventsData[3]=solo.radius;
+   return eventsData;
+  }
+ }
+ for(let i=0;i<COUNT;i++){
+  let e=rainEvents[i];let p=(t-e.start)/e.duration;
+  if(p>1.42){e=rainEvents[i]=newEvent(t+rand(.70,2.9));p=(t-e.start)/e.duration;}
+  const j=i*4;
+  eventsData[j]=e.x/W;eventsData[j+1]=e.y/H;eventsData[j+2]=(i<Math.round(COUNT*clamp(density/1.5,0,1))&&p>=0&&p<=1.42)?p:-1;eventsData[j+3]=e.radius;
+ }
+ return eventsData;
+}
+// Reversed projection of a person in a horizontal surface: feet at
+// the far edge, head below. Soft silhouettes are refracted by the water.
+const shadows=makeCanvas(1024,683),sh=shadows.getContext("2d");
+function shape(c,pts){polygon(c,pts);c.fill();}
+function limb(c,points,width){c.beginPath();c.moveTo(...points[0]);for(let i=1;i<points.length;i++)c.lineTo(...points[i]);c.lineWidth=width;c.lineCap="round";c.lineJoin="round";c.stroke();}
+function walker(c,footX,footY,h,dir,phase,coat,opacity){
+ c.save();c.translate(footX,footY);c.scale(dir*h/390,h/390);
+ const step=Math.sin(phase),other=-step,shift=5*Math.sin(phase*2),roll=2.2*Math.sin(phase);
+ c.translate(0,shift);
+ c.fillStyle="rgba(255,255,255,"+opacity+")";c.strokeStyle=c.fillStyle;
+ // Legs: alternating strides and knee flex with a continuous gait.
+ for(let i=0;i<2;i++){
+  const gait=i?other:step,x=i?-8:9,ankle=gait*37+x,knee=gait*21+x,raise=Math.max(0,Math.sin(phase+(i?Math.PI:0)))*11;
+  limb(c,[[x,157],[knee,84],[ankle,raise+8]],14-coat);
+  c.save();c.translate(ankle,raise+5);c.rotate(.12*gait);c.beginPath();c.ellipse(6,0,15,7,0,0,Math.PI*2);c.fill();c.restore();
+ }
+ // Coat, shoulders, neck and head remain a soft, indistinct reflection.
+ shape(c,[[-21,153],[-31,196],[-30,260],[-17,293],[15,295],[32,264],[31,204],[23,153],[8,146],[-6,149]]);
+ if(coat)shape(c,[[-29,175],[-35,214],[-36,253],[-22,269],[22,269],[36,253],[36,213],[29,175]]);
+ for(let i=0;i<2;i++){
+  const side=i?-1:1,sw=(i?step:other)*24,shoulder=side*25,elbow=side*30+sw*.46,hand=side*16+sw;
+  limb(c,[[shoulder,266],[elbow,225],[hand,194]],12);
+ }
+ shape(c,[[-10,291],[-9,308],[11,307],[11,290]]);
+ c.beginPath();c.ellipse(roll,332,21,30,-roll*.018,0,Math.PI*2);c.fill();
+ c.restore();
+}
+function renderShadows(t,strength){
+ sh.setTransform(1,0,0,1,0,0);sh.fillStyle="#000";sh.fillRect(0,0,shadows.width,shadows.height);
+ if(strength<=0)return;
+ sh.save();sh.scale(shadows.width/W,shadows.height/H);sh.filter="blur(3.2px)";
+ // The people travel normally, independent of the reverse rain.
+ const a=(t+3.1)%24,b=(t+11.7)%31;
+ if(a<15.2){const u=a/15.2;walker(sh,-210+(W+420)*u,364,420,1,t*5.7,1,.80*strength)}
+ if(b<18.6){const u=b/18.6;walker(sh,W+170-(W+340)*u,425,345,-1,t*5.1+1.4,0,.62*strength)}
+ sh.restore();
+}
+const vert=`attribute vec2 a;varying vec2 uv;void main(){uv=vec2((a.x+1.)*.5,(1.-a.y)*.5);gl_Position=vec4(a,0.,1.);}`;
+const frag=`
+precision highp float;
+varying vec2 uv;
+uniform sampler2D u_photo,u_mask,u_shadow;
+uniform vec4 u_event[${COUNT}];
+uniform float u_time,u_density,u_ripple;
+const vec2 RES=vec2(2048.,1365.);
+float maskAt(vec2 q){return texture2D(u_mask,clamp(q,0.,1.)).r;}
+float gauss(float x,float s){float z=x/s;return exp(-z*z);}
+// The forward wave is defined by its age after impact. In playback the
+// age decreases monotonically. Every ring propagates backwards at a
+// constant velocity, and disappears when it reaches the centre.
+float ringSlope(float z){return -1.65*z*exp(-z*z);}
+vec3 cleanPhoto(vec2 q){
+ vec3 c=texture2D(u_photo,q).rgb;
+ // Neutralize the strongest permanent photographed ring in the foreground
+ // so that it will not be mistaken for an outward-moving simulated front.
+ vec2 p=q*RES;
+ float fix=1.-smoothstep(128.,184.,length((p-vec2(1100.,1018.))*vec2(1.,1.65)));
+ if(fix>.001){
+  vec3 below=texture2D(u_photo,clamp(q+vec2(0.,172.)/RES,0.,1.)).rgb;
+  vec3 right=texture2D(u_photo,clamp(q+vec2(280.,28.)/RES,0.,1.)).rgb;
+  vec3 replacement=mix(below,right,smoothstep(-85.,90.,p.x-1100.));
+  c=mix(c,replacement,fix*min(u_density,1.));
+ }
+ return c;
+}
+void main(){
+ vec2 p=uv*RES,disp=vec2(0.);
+ float wet=maskAt(uv),spec=0.;
+ float dropLight=0.,dropDark=0.,lens=0.;
+ vec2 lensOffset=vec2(0.);
+ for(int i=0;i<${COUNT};i++){
+  vec4 e=u_event[i];float f=e.z;
+  if(f<0.)continue;
+  vec2 center=e.xy*RES;
+  float ratio=mix(.37,.63,smoothstep(420.,1365.,center.y));
+  vec2 d=(p-center)/vec2(1.,ratio);
+  float r=length(d),R=e.w;
+  if(f<1.08 && r<R+24.){
+   vec2 norm=d/max(r,.5);
+   float direction=dot(norm,normalize(vec2(-.45,-1.)));
+   // Evaluate an actual forward impact at negative time. The primary
+   // ring has age (1-f); each later-born ring is younger. In reverse
+   // the innermost disappears first and the outermost arrives last.
+   float tau=1.-f;
+   float onset=smoothstep(0.,.11,f);
+   for(int k=0;k<4;k++){
+    float index=float(k);
+    float age=tau-index*.18;
+    if(age<=0.)continue;
+    float waveRadius=R*age*(1.-index*.035);
+    float width=clamp(7.5+3.0*age+R*.009,8.5,13.2);
+    float z=(r-waveRadius)/width;
+    if(abs(z)>2.7)continue;
+    float energy=(1.-index*.18)*(.64+.36*exp(-1.6*age));
+    energy*=onset*smoothstep(0.,.065,age);
+    float slope=ringSlope(z)*energy;
+    // Reflected architecture bends only on the two faces of a passing
+    // crest. No broad gelatinous swell, radial stretching, or oil lens.
+    disp+=norm*vec2(24.,16.)*slope*u_ripple;
+    float crest=exp(-z*z*3.1);
+    float trough=exp(-(z+.64)*(z+.64)*3.3);
+    spec+=(slope*direction*.080+energy*(crest*(.039+.033*max(0.,direction))-trough*.031))*u_ripple;
+   }
+   // The final few pixels of water recoil into a little crown which
+   // converges into the single departing drop, precisely at tau=0.
+   float gather=smoothstep(.83,.94,f)*(1.-smoothstep(.995,1.045,f));
+   float crater=mix(13.,.6,smoothstep(.86,1.,f));
+   float z=(r-crater)/4.3;
+   disp+=norm*vec2(11.,8.)*ringSlope(z)*gather*u_ripple;
+   spec+=gauss(r-crater,2.5)*gather*.08;
+   float sat=smoothstep(.85,.91,f)*(1.-smoothstep(.975,1.005,f));
+   float q=smoothstep(.86,1.,f);
+   vec2 a=p-center-vec2(-18.*(1.-q),-11.*(1.-q));
+   vec2 b=p-center-vec2(14.*(1.-q),-16.*(1.-q));
+   dropLight+=sat*(gauss(a.x,1.4)*gauss(a.y,2.1)+gauss(b.x,1.2)*gauss(b.y,1.8))*.30;
+  }
+  if(f>=1.){
+   // Reverse ballistic drop: begins at the point of convergence, then
+   // accelerates upward. The lens and specular streak are never drawn
+   // on a stone as an artificial ripple.
+   float q=clamp((f-1.)/.42,0.,1.);
+   float rise=(.78*q+.22*q*q)*(R*1.65+65.);
+   float height=(3.6+q*9.)*(.75+R/210.);
+   float width=(2.0-q*.55)*(.8+R/240.);
+   vec2 loc=center+vec2(-rise*.026,-rise);
+   vec2 delta=p-loc;
+   if(abs(delta.x)>18.||abs(delta.y)>height*4.+12.)continue;
+   float fade=smoothstep(0.,.035,q)*(1.-smoothstep(.84,1.,q));
+   float bulb=exp(-(delta.x*delta.x/(width*width)+delta.y*delta.y/(height*height)));
+   float glint=exp(-((delta.x-width*.35)*(delta.x-width*.35)/max(.4,width*width*.16)+(delta.y+height*.31)*(delta.y+height*.31)/(height*height*.22)));
+   float tail=gauss(delta.x,width*.46)*gauss(delta.y-height*.65,height*1.35);
+   float edge=gauss(delta.x+width*.52,width*.33)*gauss(delta.y,height*.76);
+   dropLight+=fade*(glint*.68+tail*.23+edge*.13);
+   dropDark+=fade*bulb*.19;
+   lens+=fade*bulb*.15;
+   lensOffset+=vec2(delta.x*.45,delta.y*.12)*fade*bulb;
+   // A dim diffuse gathering of tiny satellite droplets at lift-off.
+   float sub=1.-smoothstep(.11,.29,q);
+   vec2 d2=p-(center+vec2(5.-q*15.,-q*98.));
+   vec2 d3=p-(center+vec2(-7.+q*10.,-q*76.));
+   dropLight+=(gauss(d2.x,1.15)*gauss(d2.y,2.7)+gauss(d3.x,1.1)*gauss(d3.y,2.4))*fade*sub*.25;
+  }
+ }
+ // The photograph is sampled at the new reflection coordinates, not
+ // overlaid with a drawing. A gentle broad wave also connects impacts.
+ float shore=texture2D(u_mask,uv).g*120.;
+ float margin=smoothstep(2.,21.,shore);
+ // The water is still between impacts; do not make the entire pool
+ // undulate independently of the inward wavefronts.
+ vec2 offset=clamp(disp,vec2(-36.,-24.),vec2(36.,24.))*margin*min(u_density,1.);
+ vec2 shifted=clamp(uv+offset/RES,vec2(.001),vec2(.999));
+ // Retract an invalid lookup along the ray instead of sampling solid stone.
+ if(maskAt(shifted)<.91){
+  offset*=.50;shifted=clamp(uv+offset/RES,vec2(.001),vec2(.999));
+  if(maskAt(shifted)<.91){offset*=.43;shifted=clamp(uv+offset/RES,vec2(.001),vec2(.999));}
+ }
+ vec2 warped=mix(uv,shifted,smoothstep(.15,.93,maskAt(shifted)));
+ vec3 base=cleanPhoto(uv);
+ vec3 color=mix(base,cleanPhoto(warped),wet);
+ float reflect=texture2D(u_shadow,warped).r*wet;
+ // Shadows are transparent reflections, not cut-out people standing on stone.
+ color*=1.-reflect*.64;
+ float shimmer=clamp(spec,-.060,.095)*wet*min(u_density,1.2);
+ color+=shimmer*vec3(.93,.85,.67)*(0.64+0.36*dot(color,vec3(.299,.587,.114)));
+ vec3 refracted=texture2D(u_photo,clamp(uv+lensOffset/RES,0.,1.)).rgb;
+ color=mix(color,refracted,min(.35,lens)*min(u_density,1.0));
+ color=color*(1.-min(dropDark,.4)*min(u_density,1.0))+min(dropLight,.9)*vec3(.77,.71,.55)*min(u_density,1.0);
+ gl_FragColor=vec4(clamp(color,0.,1.),1.);
+}
+`;
+class Renderer{
+ constructor(canvas){
+  this.canvas=canvas;const gl=canvas.getContext("webgl",{alpha:false,antialias:false,preserveDrawingBuffer:false,premultipliedAlpha:false});
+  if(!gl)throw Error("WebGL unavailable");
+  this.gl=gl;
+  const shader=(type,source)=>{let o=gl.createShader(type);gl.shaderSource(o,source);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o;};
+  const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vert));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,frag));gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);this.program=program;
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const a=gl.getAttribLocation(program,"a");gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(a);
+  this.textures=[];[photo,mask,shadows].forEach((source,i)=>{
+   const tex=gl.createTexture();this.textures.push(tex);gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
+   gl.uniform1i(gl.getUniformLocation(program,["u_photo","u_mask","u_shadow"][i]),i);
+  });
+  this.events=gl.getUniformLocation(program,"u_event[0]");this.time=gl.getUniformLocation(program,"u_time");this.density=gl.getUniformLocation(program,"u_density");this.ripple=gl.getUniformLocation(program,"u_ripple");
+ }
+ draw(t,density,values,amplitude){
+  const gl=this.gl,rect=this.canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.75);
+  const w=Math.min(1900,Math.max(1,Math.round(rect.width*dpr))),h=Math.max(1,Math.round(w*H/W));
+  if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h}
+  gl.viewport(0,0,w,h);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,this.textures[2]);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,shadows);
+  gl.uniform4fv(this.events,values);gl.uniform1f(this.time,t);gl.uniform1f(this.density,density);gl.uniform1f(this.ripple,amplitude);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ }
+}
+let renderer=null,useFallback=false,last=0,t=0,paused=matchMedia("(prefers-reduced-motion: reduce)").matches,dirty=true;
+const shadowMask=makeCanvas(W,H),shadowCtx=shadowMask.getContext("2d");
+let alphaMask=null;
+function getAlphaMask(){
+ if(alphaMask)return alphaMask;alphaMask=makeCanvas(W,H);const c=alphaMask.getContext("2d"),m=c.createImageData(W,H);
+ for(let i=0;i<m.data.length;i+=4)m.data[i+3]=maskPixels[i];c.putImageData(m,0,0);return alphaMask;
+}
+const rain=$("rain"),ripples=$("ripples"),figures=$("figures"),speed=$("speed");
+// The CPU renderer also distorts actual image coordinates; it is not an
+// overlay of rings. A smaller offscreen buffer keeps it usable on devices
+// where WebGL is unavailable.
+let cpu=null;
+function prepareCPU(){
+ const w=900,h=Math.round(w*H/W),c=makeCanvas(w,h),ctx=c.getContext("2d",{willReadFrequently:true});
+ const mc=makeCanvas(w,h),mx=mc.getContext("2d",{willReadFrequently:true});
+ mx.drawImage(mask,0,0,w,h);const m=mx.getImageData(0,0,w,h).data;
+ // The same local removal of the frozen foreground ripple as WebGL.
+ const base=makeCanvas(w,h),bc=base.getContext("2d",{willReadFrequently:true});
+ bc.drawImage(photo,0,0,w,h);
+ const patch=bc.getImageData(0,0,w,h),orig=new Uint8ClampedArray(patch.data);
+ const sx=w/W,sy=h/H;
+ for(let yy=Math.max(0,Math.floor(902*sy));yy<Math.min(h,Math.ceil(1134*sy));yy++)for(let xx=Math.max(0,Math.floor(910*sx));xx<Math.min(w,Math.ceil(1290*sx));xx++){
+  const px=xx/sx,py=yy/sy,fade=1-smooth(128,184,Math.hypot(px-1100,(py-1018)*1.65));
+  if(fade<=0)continue;
+  const k=(yy*w+xx)*4,kb=(Math.min(h-1,yy+Math.round(172*sy))*w+xx)*4,kr=(Math.min(h-1,yy+Math.round(28*sy))*w+Math.min(w-1,xx+Math.round(280*sx)))*4,mix=smooth(-85,90,px-1100);
+  for(let ch=0;ch<3;ch++)patch.data[k+ch]=orig[k+ch]*(1-fade)+(orig[kb+ch]*(1-mix)+orig[kr+ch]*mix)*fade;
+ }
+ bc.putImageData(patch,0,0);
+ return {w,h,c,ctx,m,base,out:ctx.createImageData(w,h),dx:new Float32Array(w*h),dy:new Float32Array(w*h),light:new Float32Array(w*h)};
+}
+function drawFallback(t,density,values,amplitude){
+ if(!cpu)cpu=prepareCPU();
+ const {w,h,c,ctx,m,out,dx,dy,light}=cpu;
+ if(fallback.width!==w||fallback.height!==h){fallback.width=w;fallback.height=h}
+ const g=fallback.getContext("2d"),sx=w/W,sy=h/H;
+ ctx.globalCompositeOperation="source-over";ctx.drawImage(density>0?cpu.base:photo,0,0,w,h);
+ shadowCtx.clearRect(0,0,W,H);shadowCtx.save();shadowCtx.filter="invert(100%)";shadowCtx.globalAlpha=.64;shadowCtx.drawImage(shadows,0,0,W,H);shadowCtx.restore();
+ shadowCtx.globalCompositeOperation="destination-in";shadowCtx.drawImage(getAlphaMask(),0,0);shadowCtx.globalCompositeOperation="source-over";
+ ctx.globalCompositeOperation="multiply";ctx.drawImage(shadowMask,0,0,w,h);ctx.globalCompositeOperation="source-over";
+ const src=ctx.getImageData(0,0,w,h).data,dst=out.data;
+ dx.fill(0);dy.fill(0);light.fill(0);
+ for(let i=0;i<COUNT;i++){
+  const [x,y,f,R]=values.subarray(i*4,i*4+4);if(f<0||f>1.08)continue;
+  const ratio=.37+.26*smooth(420,1365,y*H),cx=x*W,cy=y*H;
+  const tau=1-f,onset=smooth(0,.11,f),reach=R+24;
+  const gather=smooth(.83,.94,f)*(1-smooth(.995,1.045,f)),crater=13+(0.6-13)*smooth(.86,1,f);
+  const fronts=[];
+  for(let k=0;k<4;k++){const age=tau-k*.18;if(age<=0)continue;fronts.push([R*age*(1-k*.035),clamp(7.5+3*age+R*.009,8.5,13.2),(1-k*.18)*(.64+.36*Math.exp(-1.6*age))*onset*smooth(0,.065,age)]);}
+  for(let yy=Math.max(0,Math.floor((cy-reach*ratio)*sy));yy<Math.min(h,Math.ceil((cy+reach*ratio)*sy));yy++){
+   for(let xx=Math.max(0,Math.floor((cx-reach)*sx));xx<Math.min(w,Math.ceil((cx+reach)*sx));xx++){
+    const j=yy*w+xx;if(m[j*4]<10)continue;
+    const px=xx/sx-cx,py=(yy/sy-cy)/ratio,r=Math.hypot(px,py);
+    if(r>reach||r<.1)continue;
+    const direction=(-.41*px-.91*py)/r;
+    let wave=0,spec=0;
+    for(const [rad,width,energy] of fronts){
+     const z=(r-rad)/width;if(Math.abs(z)>2.7)continue;
+     const slope=-1.65*z*Math.exp(-z*z)*energy;
+     wave+=slope;
+     spec+=slope*direction*.08+energy*(Math.exp(-z*z*3.1)*(.039+.033*Math.max(0,direction))-Math.exp(-(z+.64)*(z+.64)*3.3)*.031);
+    }
+    const z=(r-crater)/4.3,bowl=-1.65*z*Math.exp(-z*z)*gather;
+    dx[j]+=(24*wave+11*bowl)*px/r*amplitude;
+    dy[j]+=(16*wave+8*bowl)*py/r*amplitude;
+    light[j]+=spec*amplitude;
+   }
+  }
+ }
+ const den=Math.min(density,1);
+ for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++){
+  const j=yy*w+xx,k=j*4,wet=m[k]/255,margin=smooth(2,21,m[k+1]/255*120);
+  if(wet<.005||den===0){dst[k]=src[k];dst[k+1]=src[k+1];dst[k+2]=src[k+2];dst[k+3]=255;continue;}
+  let ox=clamp(dx[j],-36,36)*margin*den*sx,oy=clamp(dy[j],-24,24)*margin*den*sy;
+  let u=clamp(xx+ox,0,w-1),v=clamp(yy+oy,0,h-1);
+  for(let n=0;n<3&&m[(Math.round(v)*w+Math.round(u))*4]<232;n++){ox*=.45;oy*=.45;u=clamp(xx+ox,0,w-1);v=clamp(yy+oy,0,h-1)}
+  const u0=Math.floor(u),v0=Math.floor(v),u1=Math.min(u0+1,w-1),v1=Math.min(v0+1,h-1),a=u-u0,b=v-v0;
+  const k00=(v0*w+u0)*4,k01=(v0*w+u1)*4,k10=(v1*w+u0)*4,k11=(v1*w+u1)*4;
+  for(let ch=0;ch<3;ch++){
+   const sample=(src[k00+ch]*(1-a)+src[k01+ch]*a)*(1-b)+(src[k10+ch]*(1-a)+src[k11+ch]*a)*b;
+   dst[k+ch]=src[k+ch]*(1-wet)+sample*wet+clamp(light[j],-.06,.095)*wet*den*180;
+  }dst[k+3]=255;
+ }
+ g.putImageData(out,0,0);
+ g.save();g.scale(sx,sy);
+ for(let i=0;i<COUNT;i++){const [x,y,f,R]=values.subarray(i*4,i*4+4);if(f<1||f>1.42)continue;const q=(f-1)/.42,h=(.78*q+.22*q*q)*(R*1.65+65),alpha=(1-smooth(.84,1,q))*smooth(0,.035,q);g.strokeStyle="rgba(215,200,163,"+alpha*.5+")";g.lineWidth=1.6;g.beginPath();g.moveTo(x*W-h*.026,y*H-h);g.lineTo(x*W-h*.026,y*H-h+4+q*12);g.stroke()}
+ g.restore();
+}
+// The user-supplied excerpt is reversed offline, with a circular
+// crossfade. Web Audio loops the decoded buffer without scheduling gaps.
+// Audio starts only in response to the Sound button.
+const soundButton=$("sound"),volume=$("volume");
+let soundOn=false,soundLoading=false,audioContext=null,audioGain=null,audioSource=null,audioSleep=null;
+function paintSoundState(){
+ soundButton.textContent=soundLoading?"Loading…":soundOn?"Sound on":"Sound off";
+ soundButton.disabled=soundLoading;
+ soundButton.setAttribute("aria-pressed",String(soundOn));
+}
+function updateVolume(){
+ $("volumeValue").textContent=Math.round(Number(volume.value)*100)+"%";
+ if(audioGain&&audioContext)audioGain.gain.setTargetAtTime(soundOn?Number(volume.value):0,audioContext.currentTime,.045);
+}
+function syncSoundPause(){
+ if(!audioContext||!audioSource)return;
+ if(paused){audioContext.suspend().catch(()=>{});}
+ else if(soundOn){audioContext.resume().catch(()=>{});updateVolume();}
+}
+async function toggleSound(){
+ if(soundLoading)return;
+ if(audioSleep){clearTimeout(audioSleep);audioSleep=null}
+ if(soundOn){
+  soundOn=false;paintSoundState();updateVolume();
+  audioSleep=setTimeout(()=>{if(!soundOn&&audioContext)audioContext.suspend().catch(()=>{});},230);
+  return;
+ }
+ soundLoading=true;paintSoundState();
+ try{
+  if(!audioContext){
+   const Audio=window.AudioContext||window.webkitAudioContext;
+   if(!Audio)throw Error("Web Audio unavailable");
+   audioContext=new Audio();
+   audioGain=audioContext.createGain();
+   audioGain.gain.value=0;
+   audioGain.connect(audioContext.destination);
+  }
+  // Resume within the actual user gesture (required on mobile browsers).
+  await audioContext.resume();
+  if(!audioSource){
+   const response=await fetch("soundtrack.mp3");
+   if(!response.ok)throw Error("Soundtrack unavailable");
+   const buffer=await audioContext.decodeAudioData(await response.arrayBuffer());
+   const source=audioContext.createBufferSource();
+   source.buffer=buffer;
+   source.loop=true;
+   // The crossfaded sound occupies exactly 21.05 s before MP3 padding.
+   source.loopStart=0;
+   source.loopEnd=Math.min(buffer.duration,21.05);
+   source.connect(audioGain);
+   source.start();
+   audioSource=source;
+  }
+  soundOn=true;
+  soundButton.title="Mute the reversed soundtrack";
+  updateVolume();
+  syncSoundPause();
+ }catch(error){
+  console.warn("Sound unavailable",error);
+  soundOn=false;
+  soundButton.title="Sound could not be started. Click to retry.";
+ }finally{soundLoading=false;paintSoundState();}
+}
+soundButton.addEventListener("click",toggleSound);
+volume.addEventListener("input",updateVolume);
+function activateFallback(message){useFallback=true;renderer=null;canvas.hidden=true;fallback.hidden=false;fallback.classList.add("ready");$("status").textContent=message;$("status").hidden=false;dirty=true}
+function frame(ms){
+ const dt=last?Math.min(.12,(ms-last)/1000):0;last=ms;
+ if(!paused){t+=dt*Number(speed.value);dirty=true}
+ if(dirty){const density=Number(rain.value),strength=Number(figures.value);const v=updateEvents(t,density),visualDensity=(solo||density>0)?1:0;renderShadows(t,strength);if(useFallback)drawFallback(t,visualDensity,v,Number(ripples.value));else if(renderer)renderer.draw(t,visualDensity,v,Number(ripples.value));dirty=false}
+ requestAnimationFrame(frame);
+}
+function init(){
+ try{renderer=new Renderer(canvas);canvas.classList.add("ready")}catch(e){console.warn(e);activateFallback("WebGL unavailable · reduced rendering")}
+ canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();activateFallback("WebGL context lost · reduced rendering")});
+ $("pause").textContent=paused?"Play":"Pause";$("pause").setAttribute("aria-pressed",String(paused));
+ requestAnimationFrame(frame);
+}
+$("pause").addEventListener("click",()=>{paused=!paused;$("pause").textContent=paused?"Play":"Pause";$("pause").setAttribute("aria-pressed",String(paused));dirty=true;syncSoundPause()});
+$("settings").addEventListener("click",()=>{const p=$("panel");p.open=!p.open;$("settings").setAttribute("aria-expanded",String(p.open));dirty=true});
+for(const el of [rain,ripples,figures,speed])el.addEventListener("input",()=>{$(el.id+"Value").textContent=el===speed?Number(el.value).toFixed(2).replace(/0+$/,"").replace(/\.$/,"")+"×":Math.round(Number(el.value)*100)+"%";dirty=true});
+$("fullscreen").addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch(e){}});
+document.addEventListener("fullscreenchange",()=>{$("fullscreen").textContent=document.fullscreenElement?"Exit fullscreen":"Fullscreen";dirty=true});
+$("stage").addEventListener("pointerup",e=>{
+ if(e.button!==0)return;
+ const box=$("stage").getBoundingClientRect(),x=(e.clientX-box.left)/box.width*W,y=(e.clientY-box.top)/box.height*H;
+ if(!waterAt(x,y))return;
+ solo={x,y,start:t,duration:1.55,radius:175*(.62+.65*smooth(450,1365,y))};
+ if(paused){paused=false;$("pause").textContent="Pause";$("pause").setAttribute("aria-pressed","false");syncSoundPause();}
+ dirty=true;
+});
+window.addEventListener("resize",()=>{dirty=true});
+document.addEventListener("visibilitychange",()=>{last=0;dirty=true});
+if(!document.documentElement.requestFullscreen)$("fullscreen").hidden=true;
+if(photo.complete&&photo.naturalWidth)init();else photo.addEventListener("load",init,{once:true});
+photo.addEventListener("error",()=>{$("status").textContent="The source photograph could not be loaded.";$("status").hidden=false});
+</script>
+</body>
+</html>
