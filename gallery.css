@@ -1,5 +1,5 @@
-@font-face{font-family:"Cormorant Garamond";src:url("fonts/cormorant-garamond-regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:"Cormorant Garamond";src:url("fonts/cormorant-garamond-italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url("fonts/cormorant-garamond-light.woff2") format("woff2");font-style:normal;font-weight:300;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url("fonts/cormorant-garamond-light-italic.woff2") format("woff2");font-style:italic;font-weight:300;font-display:swap}
 *{box-sizing:border-box}
 :root{color-scheme:dark;--background:#111110;--foreground:#e9e6df;--muted:#a19c92;--hairline:#393832;--ease:cubic-bezier(.22,.75,.22,1)}
 html,body{margin:0;min-height:100%;background:var(--background);color:var(--foreground)}
@@ -26,8 +26,8 @@ figcaption sup{font-size:.57em;vertical-align:super;letter-spacing:.05em}
 .about-button,.exhibition-controls{display:none}
 .curatorial-note{color:var(--muted);width:100%;min-width:0}
 .note-copy{font-family:"Cormorant Garamond",Baskerville,Georgia,serif;font-kerning:normal;font-variant-ligatures:common-ligatures;max-width:620px;margin-inline:auto;padding:12px 0 0;border-top:1px solid var(--hairline);overflow-wrap:break-word}
-.note-copy h2{color:var(--foreground);font-size:clamp(23px,1.85vw,27px);line-height:1.2;font-weight:400;font-style:italic;letter-spacing:0;margin:0 0 19px}
-.note-copy p{color:#d5d0c6;font-size:clamp(19px,1.49vw,21px);line-height:1.48;font-weight:400;letter-spacing:0;margin:0 0 15px;text-align:left}
+.note-copy h2{color:var(--foreground);font-size:clamp(23px,1.85vw,27px);line-height:1.2;font-weight:300;font-style:italic;letter-spacing:0;margin:0 0 19px}
+.note-copy p{color:#d5d0c6;font-size:clamp(19px,1.49vw,21px);line-height:1.48;font-weight:300;letter-spacing:0;margin:0 0 15px;text-align:left}
 .note-copy p:last-child{margin-bottom:0}
 /* The deck overlaps only after enhancement; real links remain server-rendered. */
 .carousel-ready .works{gap:0;align-items:start}
