@@ -51,8 +51,10 @@ input[type=range]{width:115px;accent-color:#c5baa0;height:18px}
 .gallery-return:hover{color:var(--fg)}.gallery-return:focus-visible{outline:1px solid #d7d0bc;outline-offset:4px}
 @media(max-width:680px){.gallery-return{grid-column:1/-1;order:3;padding:3px 0}}
 </style>
+<link rel="stylesheet" href="../artwork-nav.css?v=1">
 </head>
-<body>
+<body data-gallery-layout="gniniar">
+<a class="gallery-home" href="../#work=gniniar" aria-label="All artworks — return to the 3TERNITIES gallery"><span aria-hidden="true">←</span>All artworks</a>
 <main>
  <div class="stage" id="stage">
   <img id="photo" alt="Illuminated buildings reflected in a puddle between dark wet cobblestones at night." src="artwork.webp">
@@ -60,7 +62,7 @@ input[type=range]{width:115px;accent-color:#c5baa0;height:18px}
   <canvas id="fallback" hidden aria-hidden="true"></canvas>
   <div id="status" hidden role="status"></div>
  </div>
- <footer><a class="gallery-return" href="../" aria-label="Return to the 3TERNITIES gallery">3TERNITIES</a><h1>gniniar</h1><div class="actions"><button id="pause" aria-pressed="false">Pause</button><button id="sound" aria-pressed="false" title="Enable the reversed soundtrack">Sound off</button><button id="settings" aria-expanded="false" aria-controls="panel">Controls</button><button id="fullscreen" aria-label="Enter fullscreen">Fullscreen</button></div></footer>
+ <footer><span class="spacer" aria-hidden="true"></span><h1>gniniar</h1><div class="actions"><button id="pause" aria-pressed="false">Pause</button><button id="sound" aria-pressed="false" title="Enable the reversed soundtrack">Sound off</button><button id="settings" aria-expanded="false" aria-controls="panel">Controls</button><button id="fullscreen" aria-label="Enter fullscreen">Fullscreen</button></div></footer>
  <details id="panel"><summary>Controls</summary><div class="panel">
   <p class="note">Two directions of time. Rain returns to the sky; the people continue walking. Click the water to isolate one drop.</p>
   <label>Rain <input id="rain" type="range" min="0" max="1.5" step=".05" value="0.65"><span id="rainValue">65%</span></label>

@@ -1,0 +1,26 @@
+/* Shared exhibition navigation, separate from each artwork's controls. */
+.gallery-home{
+ position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));z-index:40;
+ display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;
+ background:#111110eb;color:#e9e6df;border:1px solid #ffffff36;border-radius:4px;
+ text-decoration:none;font:400 12px/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ letter-spacing:.025em;white-space:nowrap;box-shadow:0 2px 12px #0002;
+}
+.gallery-home span{font-size:19px;line-height:1;font-weight:300}
+.gallery-home:hover{color:white;background:#242320;border-color:#aaa49a}
+.gallery-home:focus-visible{outline:2px solid #e9e6df;outline-offset:3px}
+body[data-gallery-layout="scrolling"] main,body[data-gallery-layout="gniniar"] main{
+ padding-top:max(66px,calc(env(safe-area-inset-top) + 60px));
+}
+@media(min-width:681px){
+ body[data-gallery-layout="gniniar"] .stage,
+ body[data-gallery-layout="gniniar"] footer,
+ body[data-gallery-layout="gniniar"] details{width:min(100%,max(180px,calc((100svh - 176px)*1.5)))}
+}
+/* The game has separate inert/active surfaces. Each gets the same link. */
+body[data-gallery-layout="game"][data-mode] .shell{
+ padding-top:max(66px,calc(env(safe-area-inset-top) + 60px));
+}
+body[data-gallery-layout="game"] .overlay{
+ padding-top:max(66px,calc(env(safe-area-inset-top) + 60px));align-items:safe center;
+}

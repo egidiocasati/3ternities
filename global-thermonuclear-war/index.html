@@ -230,9 +230,11 @@ body[data-mode]:not([data-mode=classic]) .news-wire{background:var(--screen);bor
 .dialog>.gallery-return{display:block;width:max-content;margin-top:18px}
 footer{flex-wrap:wrap}
 </style>
+<link rel="stylesheet" href="../artwork-nav.css?v=1">
 </head>
-<body data-mode="phosphor">
+<body data-mode="phosphor" data-gallery-layout="game">
 <div class="shell" id="gameShell" inert>
+<a class="gallery-home" href="../#work=global-thermonuclear-war" aria-label="All artworks — return to the 3TERNITIES gallery"><span aria-hidden="true">←</span>All artworks</a>
 <header>
  <div><h1>GLOBAL THERMONUCLEAR WAR</h1><div class="sub">GLOBAL CONFLICT SIMULATION</div></div>
  <div class="top-tools"><select id="modeMain" class="mode-select" aria-label="Display mode"><option value="classic">CLASSIC</option><option value="phosphor">PHOSPHOR</option><option value="amber">AMBER</option></select><button id="sound" aria-pressed="false">SOUND OFF</button><button id="voice" aria-pressed="false">VOICE OFF</button><button id="helpMain" type="button">HOW TO PLAY</button><button id="newGame">NEW GAME</button></div>
@@ -284,9 +286,10 @@ footer{flex-wrap:wrap}
   </div>
  </div>
 </section>
-<footer><a class="gallery-return" href="../" aria-label="Return to the 3TERNITIES gallery">3TERNITIES</a><span>FICTIONAL SIMULATION · ABSTRACT STRATEGIC MODEL</span><span>KEYS 1–5</span></footer>
+<footer><span>FICTIONAL SIMULATION · ABSTRACT STRATEGIC MODEL</span><span>KEYS 1–5</span></footer>
 </div>
 <div class="overlay" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+<a class="gallery-home" href="../#work=global-thermonuclear-war" aria-label="All artworks — return to the 3TERNITIES gallery"><span aria-hidden="true">←</span>All artworks</a>
  <div class="dialog">
   <h2 id="introTitle">GLOBAL THERMONUCLEAR WAR</h2>
   <p class="lead">Global strategic simulation.<br>One human operator. WOPR controls the opposing alliance.</p>
@@ -296,20 +299,22 @@ footer{flex-wrap:wrap}
    <button class="choice EAST" data-side="EAST"><strong>EAST</strong><small>CHINA &amp; ALLIES</small></button>
   </div>
   <button class="help-link" id="helpIntro" type="button">HOW TO PLAY</button><label class="intro-display">DISPLAY MODE<select id="modeIntro" class="mode-select" aria-label="Display mode"><option value="classic">CLASSIC</option><option value="phosphor">PHOSPHOR</option><option value="amber">AMBER</option></select></label>
-  <a class="gallery-return" href="../" aria-label="Return to the 3TERNITIES gallery">3TERNITIES</a>
+  
  </div>
 </div>
 <div class="overlay" id="end" hidden role="dialog" aria-modal="true" aria-labelledby="resultHeadline">
+<a class="gallery-home" href="../#work=global-thermonuclear-war" aria-label="All artworks — return to the 3TERNITIES gallery"><span aria-hidden="true">←</span>All artworks</a>
  <div class="dialog">
   <h2 id="resultHeadline"></h2>
   <p class="lead" id="resultText"></p>
   <p class="intel-label">FINAL VALUES / VERIFIED</p>
   <div class="result-values"><div>WEST CONTINUITY<strong id="finalWest">—</strong></div><div>EAST CONTINUITY<strong id="finalEast">—</strong></div><div>FINAL TENSION<strong id="finalTension">—</strong></div></div>
   <button class="result-button" id="playAgain">NEW SIMULATION</button><button class="help-link" id="helpEnd" type="button">HOW TO PLAY</button>
-  <a class="gallery-return" href="../" aria-label="Return to the 3TERNITIES gallery">3TERNITIES</a>
+  
  </div>
 </div>
 <div class="overlay help-overlay" id="help" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+<a class="gallery-home" href="../#work=global-thermonuclear-war" aria-label="All artworks — return to the 3TERNITIES gallery"><span aria-hidden="true">←</span>All artworks</a>
  <div class="dialog help-dialog">
   <div class="help-heading"><h2 id="helpTitle">HOW TO PLAY</h2><button id="helpClose" type="button" aria-label="Close instructions">CLOSE</button></div>
   <section class="help-section">

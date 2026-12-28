@@ -72,8 +72,9 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
 .gallery-return:hover,.gallery-return:focus-visible{color:#fff}
 @media(max-width:600px){.gallery-return{top:12px;left:19px;font-size:10px}main{padding-top:46px}}
 </style>
+<link rel="stylesheet" href="../artwork-nav.css?v=1">
 </head>
-<body><a class="gallery-return" href="../" aria-label="Return to the 3TERNITIES gallery">3TERNITIES</a><main>
+<body data-gallery-layout="scrolling"><a class="gallery-home" href="../#work=10-80" aria-label="All artworks — return to the 3TERNITIES gallery"><span aria-hidden="true">←</span>All artworks</a><main>
 <header><h1>10<sup>80</sup></h1><form class="index" id="indexForm"><label for="index">Atom index</label><input id="index" aria-label="Atom index" inputmode="numeric" value="42" autocomplete="off" spellcheck="false"><button type="submit">Load</button></form></header>
 <div class="stage"><canvas id="canvas" tabindex="0" aria-label="Three-dimensional constellation. Drag to rotate; use arrow keys to rotate when focused."></canvas></div>
 <div class="readout"><strong id="step">40 / 40</strong><span class="syllable" id="syllable"></span><i class="swatch" id="currentColor" aria-label="Syllable colour"></i><i class="swatch" id="averageColor" aria-label="Nucleus colour"></i><button id="audioState" type="button" aria-label="Toggle voice playback" aria-pressed="false">Voice off</button></div>

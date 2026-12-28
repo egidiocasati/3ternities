@@ -36,8 +36,8 @@
 <meta name="twitter:image" content="https://egidiocasati.github.io/3ternities/fui/social-preview.jpg">
 <link rel="canonical" href="https://egidiocasati.github.io/3ternities/">
 <link rel="preload" href="fonts/cormorant-garamond-light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="gallery.css?v=curatorial-light">
-<script defer src="gallery.js?v=carousel-1"></script>
+<link rel="stylesheet" href="gallery.css?v=gallery-nav-2">
+<script defer src="gallery.js?v=gallery-nav-2"></script>
 </head>
 <body>
 <main class="gallery">
@@ -158,8 +158,9 @@
     </div>
     <nav class="exhibition-controls" aria-label="Gallery navigation">
       <button type="button" id="previous" class="direction" aria-label="Previous artwork" title="Previous artwork"><span aria-hidden="true">←</span></button>
-      <button type="button" id="playback" class="playback" aria-label="Pause automatic rotation">Pause</button>
+      <span class="gallery-position" id="gallery-position" aria-hidden="true">1 / 5</span>
       <button type="button" id="next" class="direction" aria-label="Next artwork" title="Next artwork"><span aria-hidden="true">→</span></button>
+      <button type="button" id="playback" class="playback" aria-label="Pause automatic rotation">Pause</button>
     </nav>
     <p id="gallery-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
   </section>

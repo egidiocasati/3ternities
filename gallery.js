@@ -7,6 +7,7 @@
   const next = document.getElementById('next');
   const playback = document.getElementById('playback');
   const announcement = document.getElementById('gallery-announcement');
+  const position = document.getElementById('gallery-position');
   if (!exhibition || !slides.length || !previous || !next || !playback) return;
 
   const INTERVAL = 11000;
@@ -86,6 +87,8 @@
       const target = slides[current].querySelector(oldFocusedAbout ? '.about-button' : '.work');
       target.focus({preventScroll:true});
     }
+    if (position) position.textContent = (current + 1) + ' / ' + slides.length;
+    if (manual && window.scrollY > 0) window.scrollTo({top:0,behavior:'instant'});
     if (manual) announcement.textContent = slides[current].dataset.title + ', artwork ' + (current + 1) + ' of ' + slides.length;
     remaining = INTERVAL;
     updateNote();
@@ -178,7 +181,15 @@
 
   // Initialise the active slide before switching away from the readable
   // no-JS fallback, so the first painted enhanced frame has no flash.
-  select(0,false);
+  function requestedSlide() {
+    const slug = new URLSearchParams(location.hash.slice(1)).get('work');
+    return slides.findIndex(slide => slide.querySelector('.work').getAttribute('href') === slug + '/');
+  }
+  window.addEventListener('hashchange', () => {
+    const index = requestedSlide();
+    if (index >= 0) select(index, true);
+  });
+  select(Math.max(0,requestedSlide()),false);
   updatePlayback();
   document.documentElement.classList.add('carousel-ready');
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('carousel-animated')));
