@@ -29,7 +29,7 @@ figcaption sup{font-size:.57em;vertical-align:super;letter-spacing:.05em}
 
 /* Four-work catalogue: retain the existing typography and image treatment. */
 @media (min-width:721px){.works{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(35px,5vw,68px)}}
-@media (min-width:1150px){.gallery{max-width:1500px;padding-inline:clamp(36px,4.5vw,75px)}.works{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,48px)}.work-gtw figcaption{font-size:clamp(19px,1.8vw,26px);letter-spacing:.15em;text-indent:.15em;overflow-wrap:normal}}
+@media (min-width:1150px){.gallery{max-width:1500px;padding-inline:clamp(36px,4.5vw,75px)}.works{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,48px)}}
 
 /* Curatorial notes: flat, native disclosure controls independent of artwork links. */
 .work-item{min-width:0;width:100%;display:flex;flex-direction:column}
@@ -49,3 +49,25 @@ figcaption sup{font-size:.57em;vertical-align:super;letter-spacing:.05em}
 .note-copy p:last-child{margin-bottom:0}
 @media(max-width:720px){.work-item{max-width:460px;margin-inline:auto}.curatorial-note{margin-top:13px}.note-copy p{font-size:15px;line-height:1.7}}
 @media(prefers-reduced-motion:reduce){.curatorial-note summary{transition:none}}
+
+/* Shared title typography and row alignment. The long title never changes
+   the font or the position of the neighbouring curatorial controls. */
+.work figcaption{max-width:100%;text-wrap:balance;overflow-wrap:normal}
+@media (min-width:1150px){
+ .work figcaption{font-size:clamp(20px,1.75vw,26px);letter-spacing:.15em;text-indent:.15em}
+}
+@media (min-width:721px){
+ /* Fallback for older browsers: reserve up to three lines for every caption. */
+ .work figure figcaption{min-block-size:3.6em;align-content:center}
+ @supports (grid-template-rows:subgrid){
+  .works{row-gap:16px}
+  .work-item{display:grid;grid-template-rows:subgrid;grid-row:span 2;align-self:stretch;row-gap:16px}
+  .work-item .work{min-height:0;align-self:stretch}
+  .work-item .work figure{height:100%}
+  .work-item .work figcaption{flex:1 0 auto;min-block-size:0;align-content:center}
+  .work-item .curatorial-note{margin-top:0;align-self:start}
+ }
+}
+@media (min-width:721px) and (max-width:1149px){
+ @supports (grid-template-rows:subgrid){.work-item:nth-child(-n+2){padding-bottom:22px}}
+}
