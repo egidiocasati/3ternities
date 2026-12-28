@@ -24,3 +24,6 @@ body[data-gallery-layout="game"][data-mode] .shell{
 body[data-gallery-layout="game"] .overlay{
  padding-top:max(66px,calc(env(safe-area-inset-top) + 60px));align-items:safe center;
 }
+
+/* Hide links belonging to inactive game surfaces, including while a modal is open. */
+body[data-gallery-layout="game"] [inert] > .gallery-home{visibility:hidden}
