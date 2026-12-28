@@ -1,3 +1,5 @@
+@font-face{font-family:"Cormorant Garamond";src:url("fonts/cormorant-garamond-regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url("fonts/cormorant-garamond-italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
 *{box-sizing:border-box}
 :root{color-scheme:dark;--background:#111110;--foreground:#e9e6df;--muted:#a19c92;--hairline:#393832;--ease:cubic-bezier(.22,.75,.22,1)}
 html,body{margin:0;min-height:100%;background:var(--background);color:var(--foreground)}
@@ -23,9 +25,9 @@ figcaption sup{font-size:.57em;vertical-align:super;letter-spacing:.05em}
 /* Without JS, all works, links and curatorial texts remain readable. */
 .about-button,.exhibition-controls{display:none}
 .curatorial-note{color:var(--muted);width:100%;min-width:0}
-.note-copy{max-width:620px;margin-inline:auto;padding:12px 0 0;border-top:1px solid var(--hairline);overflow-wrap:break-word}
-.note-copy h2{color:var(--foreground);font-size:clamp(17px,1.5vw,20px);line-height:1.4;font-weight:400;font-style:italic;letter-spacing:0;margin:0 0 18px}
-.note-copy p{color:#c3bfb6;font-size:clamp(14px,1.08vw,16px);line-height:1.7;font-weight:400;letter-spacing:0;margin:0 0 14px;text-align:left}
+.note-copy{font-family:"Cormorant Garamond",Baskerville,Georgia,serif;font-kerning:normal;font-variant-ligatures:common-ligatures;max-width:620px;margin-inline:auto;padding:12px 0 0;border-top:1px solid var(--hairline);overflow-wrap:break-word}
+.note-copy h2{color:var(--foreground);font-size:clamp(23px,1.85vw,27px);line-height:1.2;font-weight:400;font-style:italic;letter-spacing:0;margin:0 0 19px}
+.note-copy p{color:#d5d0c6;font-size:clamp(19px,1.49vw,21px);line-height:1.48;font-weight:400;letter-spacing:0;margin:0 0 15px;text-align:left}
 .note-copy p:last-child{margin-bottom:0}
 /* The deck overlaps only after enhancement; real links remain server-rendered. */
 .carousel-ready .works{gap:0;align-items:start}
@@ -67,7 +69,7 @@ figcaption sup{font-size:.57em;vertical-align:super;letter-spacing:.05em}
  .gallery{--art-height:clamp(205px,54vh,575px);padding:clamp(22px,4.3vh,42px) clamp(16px,5vw,38px) 25px;gap:clamp(17px,3.2vh,34px)}
  @supports(height:1svh){.gallery{--art-height:clamp(205px,54svh,575px)}}
  .carousel-ready .note-copy{max-width:600px;margin-inline:auto;padding:20px 2px 6px}
- .note-copy p{font-size:15px;line-height:1.7}
+ .note-copy p{font-size:20px;line-height:1.52}
  .carousel-ready figcaption{font-size:clamp(20px,4.8vw,28px);letter-spacing:.18em;text-indent:.18em;min-block-size:2.5em}
 }
 @media(max-height:490px) and (orientation:landscape){.gallery{--art-height:clamp(150px,55vh,310px);padding-block:20px;gap:13px}}
