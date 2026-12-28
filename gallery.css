@@ -26,3 +26,7 @@ figcaption{font-size:clamp(22px,2.4vw,30px);font-weight:300;letter-spacing:.25em
 @media(prefers-reduced-motion:reduce){.art img,figcaption{transition:none}.work:hover .art img{transform:none}}
 
 figcaption sup{font-size:.57em;vertical-align:super;letter-spacing:.05em}
+
+/* Four-work catalogue: retain the existing typography and image treatment. */
+@media (min-width:721px){.works{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(35px,5vw,68px)}}
+@media (min-width:1150px){.gallery{max-width:1500px;padding-inline:clamp(36px,4.5vw,75px)}.works{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,48px)}.work-gtw figcaption{font-size:clamp(19px,1.8vw,26px);letter-spacing:.15em;text-indent:.15em;overflow-wrap:normal}}

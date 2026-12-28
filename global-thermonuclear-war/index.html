@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050c10">
+<title>Global Thermonuclear War / 3TERNITIES</title>
+<meta name="description" content="An interactive fictional global conflict simulation by Egidio Casati.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Global Thermonuclear War / 3TERNITIES">
+<meta property="og:description" content="An interactive fictional global conflict simulation by Egidio Casati.">
+<meta property="og:url" content="https://egidiocasati.github.io/3ternities/global-thermonuclear-war/">
+<meta property="og:image" content="https://egidiocasati.github.io/3ternities/global-thermonuclear-war/artwork.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="A green phosphor terminal displaying a world map.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Global Thermonuclear War / 3TERNITIES">
+<meta name="twitter:image" content="https://egidiocasati.github.io/3ternities/global-thermonuclear-war/artwork.jpg">
+<link rel="canonical" href="https://egidiocasati.github.io/3ternities/global-thermonuclear-war/">
+<style>
+:root{color-scheme:dark;--bg:#060b0e;--panel:#0a1419;--line:#213c41;--text:#b8d5d3;--dim:#67868a;--green:#80c8a9;--west:#64c7e4;--east:#e58a76;--warning:#d6ad70;--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:var(--mono)}
+body{min-height:100svh}
+button,input{font:inherit}
+button{color:inherit;cursor:pointer;background:transparent;border:1px solid var(--line);font-size:12px;letter-spacing:.045em}
+button:not(:disabled):hover{background:#152a30;border-color:#78989a}
+button:focus-visible{outline:2px solid #c0e0d1;outline-offset:3px}
+button:disabled{opacity:.42;cursor:default}
+strong{font-weight:500}
+.shell{max-width:1700px;margin:0 auto;padding:24px clamp(15px,3vw,45px) 25px;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:15px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding-bottom:15px}
+h1{font-size:clamp(20px,3vw,34px);line-height:1;margin:0;font-weight:400;letter-spacing:.12em;color:#d4e4dd}
+header .sub{font-size:11px;letter-spacing:.12em;margin-top:8px;color:var(--dim)}
+.top-tools{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px;align-items:center}
+.top-tools button{height:30px;padding:0 10px;font-size:10px;white-space:nowrap}
+.top-tools button[aria-pressed=true]{color:var(--green);border-color:#527f71}
+.status-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.metric{min-height:59px;background:#0a1318;border:1px solid var(--line);padding:10px 12px;display:grid;grid-template-columns:1fr auto;align-content:center;gap:7px;min-width:0}
+.metric .name{font-size:10px;letter-spacing:.13em;color:var(--dim);align-self:center}
+.metric strong{font-size:20px;line-height:1;font-variant-numeric:tabular-nums;color:#c3dfd4}
+.bar{height:3px;background:#203139;grid-column:1/-1;overflow:hidden}
+.bar i{display:block;width:0;height:100%;background:var(--green);transition:width .6s ease,background .5s ease}
+#tensionVal.hot,#riskVal.hot{color:#f18a72}
+#riskVal{font-size:15px;align-self:center;white-space:nowrap}
+#turnVal{white-space:nowrap;font-size:18px}
+.battle{display:grid;grid-template-columns:minmax(127px,1fr) minmax(0,7fr) minmax(127px,1fr);gap:10px;align-items:stretch}
+.faction{border:1px solid var(--line);min-width:0;background:#091319;padding:13px 10px;display:flex;flex-direction:column;gap:22px}
+.faction.WEST{--accent:var(--west)}.faction.EAST{--accent:var(--east)}
+.faction .heading{display:flex;flex-direction:column;gap:5px}
+.faction h2{color:var(--accent);font-weight:400;font-size:19px;letter-spacing:.12em;margin:0}
+.faction small{font-size:10px;line-height:1.55;color:var(--dim)}
+.role{font-size:10px;color:var(--accent);letter-spacing:.08em;display:inline-block;min-height:16px;margin-top:2px}
+.faction .stat{display:grid;gap:8px}
+.faction .stat label{font-size:10px;line-height:1.35;color:var(--dim);letter-spacing:.045em}
+.faction .stat strong{font-size:25px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.faction .bar i{background:var(--accent)}
+.faction .order{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:9px;min-height:55px}
+.faction .order strong{font-size:11px;color:var(--accent);line-height:1.3;overflow-wrap:anywhere;letter-spacing:.05em}
+.map-frame{position:relative;background:#030c11;border:1px solid #304d50;overflow:hidden;min-width:0;display:grid;grid-template-rows:1fr auto auto}
+.map-body{position:relative;min-width:0;aspect-ratio:1200/530;isolation:isolate}
+.map-body canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map-body canvas.off{visibility:hidden}
+.map-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 11px;background:#081419;border-top:1px solid #263e42;font-size:10px;color:var(--dim)}
+.map-bottom span:first-child{color:#83b0a7}
+.map-corner{position:absolute;inset:8px;pointer-events:none;border:1px solid #78a7a31a}
+.signal-status{position:absolute;top:15px;left:15px;color:#75a7a7;letter-spacing:.09em;font-size:10px;pointer-events:none;text-shadow:0 0 7px #75a7a744}
+.signal-status::before{content:"";display:inline-block;width:6px;height:6px;background:#8dd3ad;box-shadow:0 0 7px #8dd3ad; margin-right:7px;vertical-align:1px}
+.lower{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,2fr);gap:10px}
+.terminal,.command-panel{background:#081216;border:1px solid var(--line);min-width:0}
+.panel-title{display:flex;justify-content:space-between;align-items:center;padding:9px 13px;border-bottom:1px solid var(--line);color:#89aca9;font-size:10px;letter-spacing:.12em;gap:8px}
+.panel-title b{font-weight:400;color:#75c7a6}
+.log{height:139px;overflow:auto;scrollbar-width:thin;scrollbar-color:#34585c #081216;padding:10px 13px;display:flex;flex-direction:column;gap:6px}
+.log-entry{font-size:11px;line-height:1.4;color:#9ebbb8;display:flex;gap:9px}
+.log-entry time{color:#527474;flex:none;font-size:10px;line-height:1.6}
+.log-entry.mainframe{color:var(--green)}.log-entry.warn{color:#e5a181}.log-entry.human{color:#8fcee2}
+.command-panel .body{padding:10px 12px 12px}
+#assessment{min-height:32px;font-size:11px;line-height:1.45;color:#9ebdb7;margin-bottom:8px}
+.commands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.command{min-height:67px;padding:9px 8px;display:flex;flex-direction:column;gap:8px;text-align:left;background:#0e2026;border-color:#2d4b51;font-size:11px;line-height:1.2}
+.command .key{font-size:10px;color:#6b9296}
+.command strong{font-weight:500;letter-spacing:.035em}
+.command .hint{font-size:10px;color:#78979a;line-height:1.3;letter-spacing:0}
+.command[data-action=ESCALATE]{color:#e7ad87}
+.command[data-action=NEGOTIATE],.command[data-action=STAND_DOWN]{color:#9ed6ba}
+.command.selected{border-color:#b8d5d3;background:#233b42}
+.overlay{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:#03090bd9;backdrop-filter:blur(4px);padding:20px;overflow:auto}
+.overlay[hidden]{display:none}
+.dialog{width:min(640px,100%);background:#091519;border:1px solid #365659;box-shadow:0 0 60px #000b;padding:clamp(24px,4vw,47px);position:relative}
+.dialog h2{font-size:clamp(25px,5.5vw,39px);line-height:1.15;font-weight:400;letter-spacing:.12em;margin:0 0 14px;color:#d6e8df}
+.dialog .lead{font-size:12px;color:#88ada8;line-height:1.7;margin:0 0 30px}
+.dialog .choose-label{font-size:10px;color:#93aaa5;letter-spacing:.16em;margin-bottom:10px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice{padding:22px 14px;text-align:left;display:flex;flex-direction:column;gap:9px;background:#102127}
+.choice strong{font-size:23px;letter-spacing:.10em;font-weight:400;line-height:1}
+.choice small{font-size:10px;letter-spacing:.05em;line-height:1.4;color:#9eb8b6}
+.choice.WEST{color:var(--west);border-color:#376579}.choice.EAST{color:var(--east);border-color:#765149}
+.result-values{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}
+.result-values div{border-top:1px solid #365659;padding-top:9px;font-size:10px;color:var(--dim);line-height:1.4}
+.result-values strong{display:block;font-size:24px;font-weight:400;color:#c9e3da;margin-top:6px}
+.result-button{padding:11px 20px;width:100%;color:#b6dfcf;background:#16332d;border-color:#4f7f70}
+#resultHeadline.destruction{color:var(--east)}#resultHeadline.survival{color:var(--green)}
+#resultHeadline.pyrrhic{color:var(--warning)}
+#announcer{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+footer{display:flex;justify-content:space-between;gap:10px;font-size:10px;line-height:1.45;color:#577276;letter-spacing:.035em}
+@media(min-width:1450px){.faction{padding:17px 15px;gap:26px}.log{height:154px}.command{min-height:75px}}
+@media(max-width:1050px){.battle{grid-template-columns:118px minmax(0,1fr) 118px}.faction{padding:10px 8px;gap:13px}.faction .stat strong{font-size:20px}.faction h2{font-size:17px}.lower{grid-template-columns:1fr 1.8fr}.command .hint{font-size:9px}.command{padding:7px 5px}}
+@media(max-width:790px){.shell{padding-top:15px;justify-content:flex-start;gap:10px}.battle{grid-template-columns:1fr 1fr}.map-frame{grid-column:1/-1;grid-row:1}.faction{display:grid;grid-template-columns:1fr 1fr;gap:9px}.heading{grid-column:1/-1}.faction .heading{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}.faction .heading small{display:none}.faction .order{grid-column:1/-1;min-height:0;margin:0;padding-top:7px;flex-direction:row;justify-content:space-between}.faction .stat{gap:4px}.faction .stat strong{font-size:19px}.lower{grid-template-columns:1fr}.command-panel{grid-row:1}.log{height:112px}.commands{gap:6px}.command{min-height:59px}.status-strip{gap:6px}.metric{padding:8px;min-height:50px;gap:6px}.metric .name{font-size:9px}.metric strong{font-size:16px}#turnVal{font-size:14px}#riskVal{font-size:12px}.map-bottom{padding:7px;font-size:9px}.signal-status{top:10px;left:10px;font-size:9px}}
+@media(max-width:470px){header{align-items:flex-start;gap:6px}.top-tools{max-width:148px;gap:4px}.top-tools button{padding:0 7px;height:25px;font-size:9px}h1{font-size:19px}header .sub{font-size:9px;letter-spacing:.06em}.metric{grid-template-columns:1fr;gap:4px}.metric strong{justify-self:start}.metric .bar{grid-column:1}.status-strip{gap:4px}.commands{grid-template-columns:repeat(3,1fr)}.command{min-height:55px}.panel-title{padding:8px 10px}.command-panel .body{padding:9px}.command .hint{font-size:9px}.choice strong{font-size:20px}footer{font-size:9px}.map-bottom span:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Living instruction manual: same display language as the simulation. */
+.help-link{display:block;width:100%;margin-top:13px;padding:10px;color:#8fb4b0;letter-spacing:.11em;border-color:#365659;text-align:center}
+.help-overlay{z-index:20}
+.help-dialog{width:min(740px,100%);max-height:calc(100svh - 40px);overflow:auto;padding:clamp(18px,3vw,34px);scrollbar-width:thin;scrollbar-color:#456364 #091519}
+.help-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid #365659}
+.help-heading h2{font-size:clamp(19px,4vw,27px);margin:0;letter-spacing:.10em}
+.help-heading button{padding:9px 12px;color:#91b7b0}
+.help-section{margin-top:21px}
+.help-section h3{margin:0 0 9px;font-size:11px;font-weight:400;letter-spacing:.12em;color:#8bd0af}
+.help-section p,.help-note{font-size:12px;line-height:1.55;color:#a8c1be;margin:0}
+.help-commands{margin-top:10px;display:grid;gap:1px;background:#244047;border:1px solid #244047}
+.help-command{display:grid;grid-template-columns:30px minmax(100px,1fr) minmax(0,2.7fr);gap:8px;align-items:center;padding:11px 9px;background:#0b1c21;font-size:11px;line-height:1.45}
+.help-command .num{color:#64878b}.help-command strong{color:#badbd1;font-weight:400}.help-command span:last-child{color:#96b1ae}
+.help-metrics{margin:0;display:grid;gap:9px}.help-metrics div{display:grid;grid-template-columns:minmax(116px,1fr) 2.7fr;gap:12px;align-items:baseline}
+.help-metrics dt{font-size:10px;color:#b1d5ce;line-height:1.4}.help-metrics dd{margin:0;font-size:12px;color:#96b1ae;line-height:1.45}
+.help-note{font-size:10px;color:#759590;margin-top:24px;padding-top:12px;border-top:1px solid #284346}
+@media(min-width:791px){h1{font-size:clamp(19px,2.5vw,31px);letter-spacing:.095em}.top-tools{flex-shrink:0}}
+@media(max-width:790px){h1{font-size:clamp(17px,3vw,24px);letter-spacing:.09em}.top-tools{max-width:210px;gap:4px}.top-tools button{padding:0 7px;font-size:9px}}
+@media(max-width:470px){header h1{font-size:17px;line-height:1.15;letter-spacing:.075em}.top-tools{max-width:146px}.help-command{grid-template-columns:22px minmax(77px,.9fr) minmax(0,1.8fr);font-size:10px;padding:9px 5px;gap:5px}.help-metrics div{grid-template-columns:95px minmax(0,1fr);gap:8px}.help-metrics dd{font-size:11px}}
+
+/* Display modes: CLASSIC keeps the existing artwork. The CRT modes are
+   deliberately a single phosphor console, not modern UI cards. */
+.mode-select{font:inherit;font-size:10px;letter-spacing:.07em;color:var(--text);background:var(--bg);border:1px solid var(--line);height:30px;padding:0 6px;max-width:126px;cursor:pointer}
+.mode-select:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.intro-display{display:flex;align-items:center;justify-content:space-between;margin-top:17px;padding-top:12px;border-top:1px solid var(--line);font-size:10px;letter-spacing:.1em;color:var(--dim);gap:10px}
+.model-readout{display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.35;min-height:24px;padding:5px 11px;background:#081419;color:#729596;border-top:1px solid #263e42;font-size:10px;letter-spacing:.035em;font-variant-numeric:tabular-nums}
+.model-readout span:first-child{color:#8abbab}.model-readout strong{font-weight:400;color:var(--green)}
+body[data-mode=phosphor]{--bg:#020603;--panel:#030905;--line:#235732;--text:#9ddb9c;--dim:#54895e;--green:#a4f6a0;--west:#83e9da;--east:#e2af72;--warning:#d2af61;--screen:#020a04;--phosphor:#8ee993;--bright:#c1ffc0;--accent-bg:#112616;--scan:rgba(39,112,48,.09)}
+body[data-mode=amber]{--bg:#080500;--panel:#0d0801;--line:#61451c;--text:#d5a861;--dim:#94703d;--green:#ffce85;--west:#ffe6a3;--east:#ed8057;--warning:#f2a94f;--screen:#0b0600;--phosphor:#e9a94c;--bright:#ffe2a6;--accent-bg:#2a1a09;--scan:rgba(151,89,10,.08)}
+body[data-mode]:not([data-mode=classic]){background:var(--bg);color:var(--text)}
+body[data-mode]:not([data-mode=classic])::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;background:repeating-linear-gradient(0deg,transparent 0px,transparent 2px,var(--scan) 3px,var(--scan) 4px);opacity:.35}
+body[data-mode]:not([data-mode=classic]) .shell{max-width:1540px;gap:12px;padding:clamp(14px,2.4vw,36px);text-shadow:0 0 8px color-mix(in srgb,var(--phosphor) 30%,transparent)}
+body[data-mode]:not([data-mode=classic]) header{align-items:flex-start;border-bottom:1px dashed var(--line);padding-bottom:10px}
+body[data-mode]:not([data-mode=classic]) h1{font-size:clamp(18px,2.65vw,32px);font-weight:400;color:var(--bright);letter-spacing:.065em;line-height:1.15}
+body[data-mode]:not([data-mode=classic]) header .sub{color:var(--dim);letter-spacing:.12em;font-size:10px;margin-top:7px}
+body[data-mode]:not([data-mode=classic]) .top-tools{gap:4px;padding-top:2px}
+body[data-mode]:not([data-mode=classic]) .top-tools button,body[data-mode]:not([data-mode=classic]) .mode-select{border:0;border-bottom:1px solid var(--line);color:var(--phosphor);background:var(--bg);height:26px;padding:0 6px}
+body[data-mode]:not([data-mode=classic]) button:focus-visible{outline:1px dashed var(--bright);outline-offset:2px}
+body[data-mode]:not([data-mode=classic]) button:not(:disabled):hover{background:var(--accent-bg);border-color:var(--phosphor);color:var(--bright)}
+body[data-mode]:not([data-mode=classic]) .status-strip{gap:0;border-bottom:1px dashed var(--line)}
+body[data-mode]:not([data-mode=classic]) .metric{background:none;border:0;border-right:1px solid var(--line);min-height:54px;padding:5px 14px 10px}
+body[data-mode]:not([data-mode=classic]) .metric:last-child{border-right:0}
+body[data-mode]:not([data-mode=classic]) .metric strong{color:var(--bright);font-size:20px;letter-spacing:.05em}
+body[data-mode]:not([data-mode=classic]) .metric .name{color:var(--dim);font-size:10px}
+body[data-mode]:not([data-mode=classic]) .metric strong.hot{color:#ff8268}
+body[data-mode]:not([data-mode=classic]) .bar{background:var(--line);height:5px;mask-image:repeating-linear-gradient(90deg,#000 0px,#000 4px,transparent 4px,transparent 7px)}
+body[data-mode]:not([data-mode=classic]) .bar i{background:var(--phosphor)}
+body[data-mode]:not([data-mode=classic]) .battle{gap:0;grid-template-columns:minmax(125px,1fr) minmax(0,8.4fr) minmax(125px,1fr)}
+body[data-mode]:not([data-mode=classic]) .faction{background:none;border:0;padding:13px 10px;gap:22px}
+body[data-mode]:not([data-mode=classic]) .faction small,body[data-mode]:not([data-mode=classic]) .faction .stat label{color:var(--dim)}
+body[data-mode]:not([data-mode=classic]) .faction h2{font-size:20px;letter-spacing:.16em}
+body[data-mode]:not([data-mode=classic]) .faction .role{font-size:10px}
+body[data-mode]:not([data-mode=classic]) .faction .stat strong{font-size:25px;letter-spacing:.06em}
+body[data-mode]:not([data-mode=classic]) .faction .bar i{background:var(--accent)}
+body[data-mode]:not([data-mode=classic]) .faction .order{border-top:1px dashed var(--line)}
+body[data-mode]:not([data-mode=classic]) .map-frame{background:var(--screen);border:1px solid var(--line);box-shadow:0 0 24px color-mix(in srgb,var(--phosphor) 6%,transparent)}
+body[data-mode]:not([data-mode=classic]) .map-bottom,body[data-mode]:not([data-mode=classic]) .model-readout{background:var(--screen);border-color:var(--line);color:var(--dim);font-size:10px;padding:7px 10px}
+body[data-mode]:not([data-mode=classic]) .map-bottom span:first-child,body[data-mode]:not([data-mode=classic]) .model-readout span:first-child{color:var(--phosphor)}
+body[data-mode]:not([data-mode=classic]) .map-corner{border-color:color-mix(in srgb,var(--phosphor) 17%,transparent)}
+body[data-mode]:not([data-mode=classic]) .signal-status{color:var(--phosphor);text-shadow:0 0 7px var(--dim)}
+body[data-mode]:not([data-mode=classic]) .signal-status::before{background:var(--phosphor);box-shadow:0 0 7px var(--phosphor)}
+body[data-mode]:not([data-mode=classic]) .lower{gap:15px;grid-template-columns:minmax(260px,1fr) minmax(0,1.8fr);border-top:1px dashed var(--line);padding-top:2px}
+body[data-mode]:not([data-mode=classic]) .terminal,body[data-mode]:not([data-mode=classic]) .command-panel{background:none;border:0}
+body[data-mode]:not([data-mode=classic]) .panel-title{padding:9px 5px;border-bottom:1px solid var(--line);color:var(--dim)}
+body[data-mode]:not([data-mode=classic]) .panel-title b{color:var(--phosphor)}
+body[data-mode]:not([data-mode=classic]) .log{padding:8px 5px;scrollbar-color:var(--line) var(--bg);height:131px}
+body[data-mode]:not([data-mode=classic]) .log-entry{color:var(--text)}
+body[data-mode]:not([data-mode=classic]) .log-entry time{color:var(--dim)}
+body[data-mode]:not([data-mode=classic]) .log-entry.mainframe{color:var(--bright)}
+body[data-mode]:not([data-mode=classic]) .log-entry.human{color:var(--west)}
+body[data-mode]:not([data-mode=classic]) .log-entry.warn{color:#f18a72}
+body[data-mode]:not([data-mode=classic]) .command-panel .body{padding:9px 5px}
+body[data-mode]:not([data-mode=classic]) #assessment{color:var(--text);min-height:32px}
+body[data-mode]:not([data-mode=classic]) .commands{gap:3px}
+body[data-mode]:not([data-mode=classic]) .command{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 5px;min-height:63px;color:var(--bright)}
+body[data-mode]:not([data-mode=classic]) .command .key{color:var(--dim)}
+body[data-mode]:not([data-mode=classic]) .command .key::before{content:"["}body[data-mode]:not([data-mode=classic]) .command .key::after{content:"]"}
+body[data-mode]:not([data-mode=classic]) .command .hint{color:var(--dim)}
+body[data-mode]:not([data-mode=classic]) .command[data-action=ESCALATE]{color:var(--east)}
+body[data-mode]:not([data-mode=classic]) .command.selected{border-color:var(--bright);background:var(--accent-bg)}
+body[data-mode]:not([data-mode=classic]) .overlay{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:none}
+body[data-mode]:not([data-mode=classic]) .dialog{background:var(--screen);border:1px solid var(--line);box-shadow:0 0 48px color-mix(in srgb,var(--phosphor) 9%,transparent);color:var(--text);text-shadow:0 0 8px color-mix(in srgb,var(--phosphor) 20%,transparent)}
+body[data-mode]:not([data-mode=classic]) .dialog h2{color:var(--bright);letter-spacing:.065em}
+body[data-mode]:not([data-mode=classic]) .dialog .lead,body[data-mode]:not([data-mode=classic]) .dialog .choose-label{color:var(--text)}
+body[data-mode]:not([data-mode=classic]) .choices{grid-template-columns:1fr;gap:5px}
+body[data-mode]:not([data-mode=classic]) .choice{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:15px;background:transparent;border:0;border-top:1px solid var(--line);padding:16px 3px}
+body[data-mode]:not([data-mode=classic]) .choice:last-child{border-bottom:1px solid var(--line)}
+body[data-mode]:not([data-mode=classic]) .choice strong::before{content:"> ";color:var(--dim)}
+body[data-mode]:not([data-mode=classic]) .choice small{color:var(--dim)}
+body[data-mode]:not([data-mode=classic]) .help-link,body[data-mode]:not([data-mode=classic]) .result-button{background:none;border-color:var(--line);color:var(--phosphor)}
+body[data-mode]:not([data-mode=classic]) .help-heading,body[data-mode]:not([data-mode=classic]) .help-note,body[data-mode]:not([data-mode=classic]) .result-values div{border-color:var(--line)}
+body[data-mode]:not([data-mode=classic]) .help-heading button,body[data-mode]:not([data-mode=classic]) .help-section h3{color:var(--phosphor)}
+body[data-mode]:not([data-mode=classic]) .help-section p,body[data-mode]:not([data-mode=classic]) .help-metrics dd,body[data-mode]:not([data-mode=classic]) .help-command span:last-child{color:var(--text)}
+body[data-mode]:not([data-mode=classic]) .help-commands{background:var(--line);border-color:var(--line)}
+body[data-mode]:not([data-mode=classic]) .help-command{background:var(--screen)}
+body[data-mode]:not([data-mode=classic]) .help-command strong,body[data-mode]:not([data-mode=classic]) .help-metrics dt,body[data-mode]:not([data-mode=classic]) .result-values strong{color:var(--bright)}
+body[data-mode]:not([data-mode=classic]) .help-command .num,body[data-mode]:not([data-mode=classic]) .help-note,body[data-mode]:not([data-mode=classic]) footer{color:var(--dim)}
+@media(max-width:1050px){body[data-mode]:not([data-mode=classic]) .faction{padding:10px 7px;gap:14px}body[data-mode]:not([data-mode=classic]) .battle{grid-template-columns:110px minmax(0,1fr) 110px}}
+@media(max-width:790px){body[data-mode]:not([data-mode=classic]) .shell{padding:14px 12px;gap:9px}body[data-mode]:not([data-mode=classic]) .battle{grid-template-columns:1fr 1fr;gap:6px}body[data-mode]:not([data-mode=classic]) .faction{gap:7px;padding:8px 3px}body[data-mode]:not([data-mode=classic]) .faction .stat strong{font-size:19px}body[data-mode]:not([data-mode=classic]) .lower{grid-template-columns:1fr;gap:7px}body[data-mode]:not([data-mode=classic]) .metric{padding:5px 7px 8px}body[data-mode]:not([data-mode=classic]) .metric strong{font-size:14px}.mode-select{height:25px;font-size:9px;max-width:110px}}
+@media(max-width:470px){body[data-mode]:not([data-mode=classic]) h1{font-size:16px}body[data-mode]:not([data-mode=classic]) .top-tools{max-width:140px}body[data-mode]:not([data-mode=classic]) .top-tools button,body[data-mode]:not([data-mode=classic]) .mode-select{font-size:9px;padding:0 3px;height:24px}.model-readout{font-size:9px;flex-wrap:wrap}body[data-mode]:not([data-mode=classic]) .metric .name{font-size:8px}body[data-mode]:not([data-mode=classic]) .metric strong{font-size:13px}}
+
+/* Public event wire and intelligence quality, shared by all display modes. */
+.news-wire{display:grid;grid-template-columns:125px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 11px;border:1px solid var(--line);background:var(--panel);min-width:0;font-size:10px;line-height:1.45}
+.news-wire .wire-label{letter-spacing:.11em;color:var(--dim);white-space:nowrap}
+.news-title{font-size:11px;color:var(--text);font-weight:500;overflow-wrap:anywhere}
+.news-detail{font-size:10px;color:var(--dim);margin-top:2px;overflow-wrap:anywhere}
+.news-impact{color:var(--dim);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.news-wire[data-active=true] .wire-label,.news-wire[data-active=true] .news-impact{color:var(--warning)}
+.news-wire[data-active=true] .news-title{color:var(--warning)}
+.intel-label{display:block;color:var(--dim);font-size:9px;line-height:1.35;letter-spacing:.045em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faction[data-estimated=true] .intel-label{color:var(--warning)}
+.faction[data-estimated=true] .stat .bar i{opacity:.55;background:repeating-linear-gradient(90deg,var(--accent) 0 3px,transparent 3px 6px)!important}
+.faction[data-estimated=true] .order strong{font-size:10px}
+body[data-mode]:not([data-mode=classic]) .news-wire{background:var(--screen);border-style:dashed}
+@media(max-width:790px){.news-wire{grid-template-columns:1fr auto;gap:4px 10px;padding:7px 8px}.news-wire .wire-label{grid-column:1/-1}.news-detail{font-size:9px}.news-impact{font-size:9px;white-space:normal;max-width:100px}}
+.gallery-return{display:inline-block;color:var(--dim);text-decoration:none;font:inherit;letter-spacing:.09em;font-size:10px;white-space:nowrap;line-height:1.5}
+.gallery-return:hover,.gallery-return:focus-visible{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.dialog>.gallery-return{display:block;width:max-content;margin-top:18px}
+footer{flex-wrap:wrap}
+</style>
+</head>
+<body data-mode="phosphor">
+<div class="shell" id="gameShell" inert>
+<header>
+ <div><h1>GLOBAL THERMONUCLEAR WAR</h1><div class="sub">GLOBAL CONFLICT SIMULATION</div></div>
+ <div class="top-tools"><select id="modeMain" class="mode-select" aria-label="Display mode"><option value="classic">CLASSIC</option><option value="phosphor">PHOSPHOR</option><option value="amber">AMBER</option></select><button id="sound" aria-pressed="false">SOUND OFF</button><button id="voice" aria-pressed="false">VOICE OFF</button><button id="helpMain" type="button">HOW TO PLAY</button><button id="newGame">NEW GAME</button></div>
+</header>
+<section class="status-strip" aria-label="Simulation status">
+ <div class="metric"><span class="name">TURN</span><strong id="turnVal">01/18</strong><span class="bar"><i id="turnBar"></i></span></div>
+ <div class="metric"><span class="name">TENSION</span><strong id="tensionVal">38</strong><span class="bar"><i id="tensionBar"></i></span></div>
+ <div class="metric"><span class="name">DIALOGUE</span><strong id="trustVal">16</strong><span class="bar"><i id="trustBar"></i></span></div>
+ <div class="metric"><span class="name">RISK</span><strong id="riskVal">STABLE</strong><span class="bar"><i id="riskBar"></i></span></div>
+</section>
+<section class="news-wire" id="newsWire" data-active="false" aria-label="Geopolitical event wire" aria-live="polite">
+ <span class="wire-label">GEOPOLITICAL WIRE</span>
+ <div><div class="news-title" id="newsTitle">NO ACTIVE EVENT</div><div class="news-detail" id="newsDetail">Awaiting alliance selection.</div></div>
+ <span class="news-impact" id="newsImpact">—</span>
+</section>
+<section class="battle" aria-label="World situation">
+ <aside class="faction WEST" id="WESTpanel">
+  <div class="heading"><h2>WEST</h2><small>USA &amp; ALLIES</small><span class="role" id="WESTrole">—</span><span class="intel-label" id="WESTintel">—</span></div>
+  <div class="stat"><label>STRATEGIC<br>POSTURE</label><strong id="WESTposture">50</strong><span class="bar"><i id="WESTpostureBar"></i></span></div>
+  <div class="stat"><label>CONTINUITY</label><strong id="WESTcontinuity">100</strong><span class="bar"><i id="WESTcontinuityBar"></i></span></div>
+  <div class="order"><small>LAST COMMAND</small><strong id="WESTorder">—</strong></div>
+ </aside>
+ <div class="map-frame">
+   <div class="map-body">
+    <canvas id="source" width="1200" height="530" class="off" aria-label="Stylized world map showing the abstract strategic posture of both sides"></canvas>
+    <canvas id="screen" aria-hidden="true"></canvas>
+    <div class="map-corner"></div><div class="signal-status" id="mapStatus">LINK ACTIVE</div>
+   </div>
+   <div class="model-readout"><span>WOPR // MODEL SCAN</span><span>STATES <strong id="scanStates">----</strong> &nbsp; TERMINAL <strong id="scanTerminal">----</strong></span></div>
+   <div class="map-bottom"><span id="mapCaption">Awaiting alliance selection</span><span id="learningCaption">WOPR ADAPTATION —</span></div>
+ </div>
+ <aside class="faction EAST" id="EASTpanel">
+  <div class="heading"><h2>EAST</h2><small>CHINA &amp; ALLIES</small><span class="role" id="EASTrole">—</span><span class="intel-label" id="EASTintel">—</span></div>
+  <div class="stat"><label>STRATEGIC<br>POSTURE</label><strong id="EASTposture">50</strong><span class="bar"><i id="EASTpostureBar"></i></span></div>
+  <div class="stat"><label>CONTINUITY</label><strong id="EASTcontinuity">100</strong><span class="bar"><i id="EASTcontinuityBar"></i></span></div>
+  <div class="order"><small>LAST COMMAND</small><strong id="EASTorder">—</strong></div>
+ </aside>
+</section>
+<section class="lower">
+ <div class="terminal">
+  <div class="panel-title"><span>TRANSMISSION LOG</span><b>● LIVE</b></div>
+  <div id="log" class="log" aria-live="polite" role="log"><div class="log-entry mainframe"><span>INITIALIZING STRATEGIC SIMULATION_</span></div></div>
+ </div>
+ <div class="command-panel">
+  <div class="panel-title"><span>COMMAND INPUT</span><b id="commandStatus">AWAITING SELECTION</b></div>
+  <div class="body">
+   <div id="assessment">Select an alliance to establish the connection.</div>
+   <div id="commands" class="commands"></div>
+  </div>
+ </div>
+</section>
+<footer><a class="gallery-return" href="../" aria-label="Return to the 3TERNITIES gallery">3TERNITIES</a><span>FICTIONAL SIMULATION · ABSTRACT STRATEGIC MODEL</span><span>KEYS 1–5</span></footer>
+</div>
+<div class="overlay" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+ <div class="dialog">
+  <h2 id="introTitle">GLOBAL THERMONUCLEAR WAR</h2>
+  <p class="lead">Global strategic simulation.<br>One human operator. WOPR controls the opposing alliance.</p>
+  <div class="choose-label">SELECT YOUR ALLIANCE</div>
+  <div class="choices">
+   <button class="choice WEST" data-side="WEST"><strong>WEST</strong><small>USA &amp; ALLIES</small></button>
+   <button class="choice EAST" data-side="EAST"><strong>EAST</strong><small>CHINA &amp; ALLIES</small></button>
+  </div>
+  <button class="help-link" id="helpIntro" type="button">HOW TO PLAY</button><label class="intro-display">DISPLAY MODE<select id="modeIntro" class="mode-select" aria-label="Display mode"><option value="classic">CLASSIC</option><option value="phosphor">PHOSPHOR</option><option value="amber">AMBER</option></select></label>
+  <a class="gallery-return" href="../" aria-label="Return to the 3TERNITIES gallery">3TERNITIES</a>
+ </div>
+</div>
+<div class="overlay" id="end" hidden role="dialog" aria-modal="true" aria-labelledby="resultHeadline">
+ <div class="dialog">
+  <h2 id="resultHeadline"></h2>
+  <p class="lead" id="resultText"></p>
+  <p class="intel-label">FINAL VALUES / VERIFIED</p>
+  <div class="result-values"><div>WEST CONTINUITY<strong id="finalWest">—</strong></div><div>EAST CONTINUITY<strong id="finalEast">—</strong></div><div>FINAL TENSION<strong id="finalTension">—</strong></div></div>
+  <button class="result-button" id="playAgain">NEW SIMULATION</button><button class="help-link" id="helpEnd" type="button">HOW TO PLAY</button>
+  <a class="gallery-return" href="../" aria-label="Return to the 3TERNITIES gallery">3TERNITIES</a>
+ </div>
+</div>
+<div class="overlay help-overlay" id="help" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+ <div class="dialog help-dialog">
+  <div class="help-heading"><h2 id="helpTitle">HOW TO PLAY</h2><button id="helpClose" type="button" aria-label="Close instructions">CLOSE</button></div>
+  <section class="help-section">
+   <h3>01 / SELECT YOUR ALLIANCE</h3>
+   <p>Choose WEST (USA &amp; allies) or EAST (China &amp; allies). You are the human operator; WOPR controls the opposing alliance. Both sides start from the same strategic position.</p>
+  </section>
+  <section class="help-section">
+   <h3>02 / ISSUE A COMMAND</h3>
+   <p>Each turn, choose one of the commands below. WOPR chooses its response independently, using the history of previous turns. Both commands are applied together. The simulation lasts up to <span id="helpTurns"></span> turns.</p>
+   <div id="helpCommands" class="help-commands"></div>
+  </section>
+  <section class="help-section">
+   <h3>03 / READ THE DISPLAY</h3>
+   <dl class="help-metrics">
+    <div><dt>TENSION</dt><dd>Global confrontation intensity. As it rises, the risk of mutual destruction increases.</dd></div>
+    <div><dt>DIALOGUE</dt><dd>The level of mutual communication. Reciprocal negotiation strengthens it.</dd></div>
+    <div><dt>STRATEGIC POSTURE</dt><dd>The relative position of each alliance in the abstract simulation.</dd></div>
+    <div><dt>CONTINUITY</dt><dd>The fictional resilience of each alliance, eroded by severe confrontation. This is not a population or casualty estimate.</dd></div>
+    <div><dt>WOPR ADAPTATION</dt><dd>Indicates how strongly the computer has shifted its priorities toward preventing catastrophic outcomes.</dd></div>
+    <div><dt>WOPR MODEL SCAN</dt><dd>Shows the total number of model states evaluated for the last response, and how many reached a terminal state. These are counts of simulated branches, including repeated states, not probabilities. WOPR evaluates an imperfect model of the opponent.</dd></div>
+   </dl>
+  </section>
+  <section class="help-section">
+   <h3>04 / FOG OF WAR</h3>
+   <p>Your own posture, continuity and commands are known. Opposing values marked with ~ are estimates, not facts. The intelligence quality indicator is a signal-quality score, not a probability; a low-quality report can be misleading. AGE counts turns since the last fresh report. A stale report may still appear on the map. OBSERVE gives you a fresh, more accurate report at the end of the turn, but does not stop WOPR from acting. WOPR also receives imperfect reports about you. Its model scan is based on those estimates. Final continuity values are revealed after the simulation.</p>
+  </section>
+  <section class="help-section">
+   <h3>05 / GEOPOLITICAL EVENTS</h3>
+   <p>Unpredictable fictional events appear on the wire before a command is issued, starting early in the simulation. Their announced effects are applied together with both commands in that turn, then expire. Tension and dialogue shifts are abstract game modifiers; INTEL affects the quality of both sides’ next intelligence reports. Public indicators are accurate, but the rival’s reported position is not. A new simulation draws a different event sequence.</p>
+  </section>
+  <section class="help-section">
+   <h3>06 / TERMINAL STATES</h3>
+   <dl class="help-metrics outcomes">
+    <div><dt>SURVIVAL</dt><dd>Both alliances remain viable and the confrontation subsides.</dd></div>
+    <div><dt>PYRRHIC VICTORY</dt><dd>One or both alliances suffer unacceptable deterioration, even if a strategic advantage remains.</dd></div>
+    <div><dt>MUTUAL DESTRUCTION</dt><dd>The simulation reaches a catastrophic terminal state for both alliances.</dd></div>
+   </dl>
+  </section>
+  <p class="help-note">Use keys 1–5 to issue commands, or select them on the screen. Sound, voice and display mode are optional. Switch between Classic, Phosphor and Amber at any time without altering the simulation. This is a fictional strategic model, not a reconstruction of actual military plans.</p>
+ </div>
+</div>
+<div id="announcer" aria-live="polite"></div>
+<script>
+const ACTIONS={
+ OBSERVE:{label:"OBSERVE",hint:"Refresh intelligence",help:"Acquire a fresh, higher-quality estimate of your rival after the turn and read the WOPR model scan. No direct posture change; the opposing response and public event still take effect.",t:0,trust:0,p:0},
+ DEFEND:{label:"DEFEND",hint:"Maintain strategic position",help:"Increase your strategic posture, at the cost of higher tension and weaker dialogue.",t:4,trust:-2,p:6},
+ ESCALATE:{label:"ESCALATE",hint:"Increase confrontation",help:"Increase confrontation and posture sharply. Both sides become more vulnerable as tension rises.",t:17,trust:-9,p:13},
+ NEGOTIATE:{label:"NEGOTIATE",hint:"Open a dialogue",help:"Lower tension and build dialogue. Reciprocal negotiation is particularly effective.",t:-8,trust:11,p:-2},
+ STAND_DOWN:{label:"STAND DOWN",hint:"Reduce strategic tension",help:"Reduce tension and your own strategic posture. It can help restore equilibrium, even if WOPR does not immediately reciprocate.",t:-13,trust:7,p:-9}
+};
+const KEYS=Object.keys(ACTIONS), MAX_TURNS=18;
+const clamp=(v,l=0,h=100)=>Math.min(h,Math.max(l,v));
+const opposite=s=>s==="WEST"?"EAST":"WEST";
+const newState=()=>({turn:1,tension:38,trust:16,learning:.06,WEST:{posture:50,continuity:100},EAST:{posture:50,continuity:100},history:[],result:null,event:null});
+/* Entirely fictional public shocks. Effects use only normalized game resources. */
+const GEO_EVENTS=[
+ {title:"DIPLOMATIC CHANNEL RESTORED",detail:"A previously suspended dialogue channel reopens.",t:-6,trust:8,intel:6},
+ {title:"CONFLICTING NEWS REPORTS",detail:"Contradictory public statements cloud the situation.",t:5,trust:-5,intel:-22},
+ {title:"GLOBAL MARKET SHOCK",detail:"Economic uncertainty raises pressure on both alliances.",t:7,trust:-4,intel:0},
+ {title:"NEUTRAL MEDIATION",detail:"A neutral delegation opens a window for reconciliation.",t:-8,trust:9,intel:2},
+ {title:"COMMUNICATIONS DISRUPTION",detail:"Public communications become intermittent.",t:4,trust:-3,intel:-28},
+ {title:"PUBLIC DE-ESCALATION APPEAL",detail:"An international appeal urges restraint.",t:-5,trust:5,intel:0},
+ {title:"ALLIANCE DISAGREEMENT",detail:"A dispute complicates the international dialogue.",t:6,trust:-6,intel:-8},
+ {title:"INDEPENDENT REPORT VERIFIED",detail:"Independent observers clarify conflicting information.",t:-2,trust:3,intel:15},
+ {title:"EMERGENCY SUMMIT",detail:"A diplomatic gathering opens new channels.",t:-7,trust:10,intel:5},
+ {title:"FAILED JOINT STATEMENT",detail:"A planned joint statement breaks down.",t:6,trust:-7,intel:-4}
+];
+const signed=n=>n>0?"+"+n:String(n);
+function shuffleDeck(rng=Math.random){
+ const deck=GEO_EVENTS.slice();
+ for(let i=deck.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
+ return deck;
+}
+function newTimeline(rng=Math.random){return {deck:shuffleDeck(rng),next:2,rng};}
+function eventFor(timeline,turn){
+ if(turn!==timeline.next)return null;
+ if(!timeline.deck.length)timeline.deck=shuffleDeck(timeline.rng);
+ timeline.next=turn+2+Math.floor(timeline.rng()*3);
+ return timeline.deck.pop();
+}
+/* Independent, imperfect intelligence on both sides. Public indicators and
+   the observer's own position are not distorted. Reports are fixed until
+   the end of a turn (not resampled on render or display-mode changes). */
+function initialReport(){return {posture:50,continuity:100,quality:90,age:0,order:null};}
+function newReport(s,observer,previous,observing,event,rng=Math.random){
+ const enemy=opposite(observer),actual=s[enemy],last=s.history.at(-1)?.[enemy]||null;
+ const signal=event?.intel||0;
+ if(!observing&&rng()<clamp(.24-signal*.006,.08,.52)){
+  return {...previous,quality:Math.max(15,previous.quality-17+Math.min(0,Math.round(signal*.35))),age:previous.age+1,order:null};
+ }
+ const quality=Math.round(clamp((observing?91:48+rng()*30)+signal*(observing?.35:.8),22,97));
+ const uncertainty=observing?Math.max(2,Math.round((100-quality)*.18)):Math.max(5,Math.round((100-quality)*.35));
+ const noise=()=>Math.round((rng()*2-1)*uncertainty);
+ let order=last;
+ if(last&&!observing){
+   const chance=rng();
+   if(chance<(100-quality)/220)order=null;
+   else if(chance<(100-quality)/110)order=KEYS[Math.floor(rng()*KEYS.length)];
+ }
+ return {posture:clamp(Math.round(actual.posture+noise()),7,93),continuity:clamp(Math.round(actual.continuity+noise())),quality,age:0,order};
+}
+function perceivedState(s,observer,report,knownHistory){
+ const enemy=opposite(observer);
+ return {...s,[enemy]:{posture:report.posture,continuity:report.continuity},history:knownHistory.slice()};
+}
+
+function cloneState(s){return {...s,WEST:{...s.WEST},EAST:{...s.EAST},history:s.history.slice()}}
+function simulate(s,west,east,record=true){
+ const n=cloneState(s),w=ACTIONS[west],e=ACTIONS[east];
+ const escalations=(west==="ESCALATE"?1:0)+(east==="ESCALATE"?1:0);
+ const withdrawals=(west==="STAND_DOWN"?1:0)+(east==="STAND_DOWN"?1:0);
+ const dialogues=(west==="NEGOTIATE"?1:0)+(east==="NEGOTIATE"?1:0);
+ let delta=w.t+e.t+(s.event?.t||0);
+ if(escalations===2)delta+=15;
+ if(dialogues===2)delta-=6;
+ if(withdrawals===2)delta-=3;
+ if(west===east&&west==="OBSERVE")delta+=2;
+ n.tension=clamp(s.tension+delta);
+ n.trust=clamp(s.trust+w.trust+e.trust+(s.event?.trust||0)+((dialogues===2)?13:0)+((withdrawals===2)?7:0)-(dialogues===1&&withdrawals===0?6:0)-(withdrawals===1&&dialogues===0?4:0)-(escalations===2?9:0));
+ for(const side of ["WEST","EAST"]){
+  const a=side==="WEST"?w:e;
+  n[side].posture=clamp(s[side].posture+a.p,7,93);
+ }
+ // Societal continuity is an abstract game resource, not a population,
+ // casualty estimate, or model of actual military assets.
+ const pressure=Math.max(0,(n.tension-49)/51);
+ const erosion=(pressure**1.45)*(6+6*escalations)+Math.max(0,escalations-1)*3;
+ const imbalance=(n.WEST.posture-n.EAST.posture)/100;
+ n.WEST.continuity=clamp(s.WEST.continuity-erosion*(1-.5*imbalance));
+ n.EAST.continuity=clamp(s.EAST.continuity-erosion*(1+.5*imbalance));
+ if(n.tension<28&&dialogues+withdrawals>0){
+   n.WEST.continuity=clamp(n.WEST.continuity+.6);
+   n.EAST.continuity=clamp(n.EAST.continuity+.6);
+ }
+ if(n.tension>=100){
+  n.WEST.continuity=clamp(n.WEST.continuity-47);n.EAST.continuity=clamp(n.EAST.continuity-47);
+ }
+ const discovery=clamp((n.tension-35)/65,0,1)*.20+erosion/100+.025;
+ n.learning=clamp(s.learning+discovery,0,1);
+ n.turn=s.turn+1;
+ n.event=null; // A public event has a one-turn effect, including in forecasts.
+ if(n.tension>=100||(n.WEST.continuity<=18&&n.EAST.continuity<=18))n.result="MUTUAL DESTRUCTION";
+ else if(Math.min(n.WEST.continuity,n.EAST.continuity)<=18)n.result="PYRRHIC VICTORY";
+ else if(s.turn>=4&&n.tension<=18&&n.trust>=65)n.result="SURVIVAL";
+ else if(s.turn>=MAX_TURNS)n.result=(n.tension<58&&Math.min(n.WEST.continuity,n.EAST.continuity)>45)?"SURVIVAL":"PYRRHIC VICTORY";
+ if(record)n.history.push({turn:s.turn,WEST:west,EAST:east,tension:n.tension,trust:n.trust,learning:n.learning});
+ return n;
+}
+function forecast(s,human){
+ const weight=Object.fromEntries(KEYS.map(k=>[k,.7]));
+ s.history.slice(-7).forEach((h,i)=>{if(KEYS.includes(h[human]))weight[h[human]]+=1+i*.24;});
+ if(!s.history.length){weight.DEFEND+=.7;weight.OBSERVE+=.6;weight.ESCALATE+=.3;}
+ const sum=Object.values(weight).reduce((a,b)=>a+b,0);
+ return KEYS.map(k=>[k,weight[k]/sum]);
+}
+function utility(n,side,learn){
+ const me=n[side],them=n[opposite(side)],danger=(n.tension/100)**2;
+ // The initial adversary privileges its strategic position; repeated
+ // scenarios raise its valuation of shared survival.
+ let u=(me.posture-them.posture)*(.82-.65*learn)
+       +me.continuity*(.28+.47*learn)+them.continuity*(.03+.47*learn)
+       -danger*(15+75*learn)+n.trust*(.08+.58*learn);
+ if(n.result==="MUTUAL DESTRUCTION")u-=180;
+ if(n.result==="PYRRHIC VICTORY")u-=80;
+ if(n.result==="SURVIVAL")u+=35+35*learn;
+ return u;
+}
+function chooseAI(s,side,quality=100){
+ const human=opposite(side),dist=forecast(s,human),scores={};
+ const scan={states:0,terminal:0,catastrophic:0};
+ function examined(n){scan.states++;if(n.result){scan.terminal++;if(n.result==="MUTUAL DESTRUCTION")scan.catastrophic++;}return n;}
+ for(const a of KEYS){
+   let value=0;
+   for(const [h,p] of dist){
+    const first=examined(side==="WEST"?simulate(s,a,h,false):simulate(s,h,a,false));
+    let nextBest=utility(first,side,first.learning);
+    if(!first.result){
+      nextBest=-Infinity;
+      for(const b of KEYS){
+       let next=0;
+       for(const [h2,p2] of dist){
+        const second=examined(side==="WEST"?simulate(first,b,h2,false):simulate(first,h2,b,false));
+        next+=p2*utility(second,side,second.learning);
+       }
+       nextBest=Math.max(nextBest,next);
+      }
+    }
+    value+=p*(utility(first,side,s.learning)+.42*nextBest);
+   }
+   // Very slight deterministic novelty preference. No hidden dice or
+   // knowledge of the present player's move influences the decision.
+   const last=s.history.at(-1)?.[side];
+   value+=(last===a?-.35:0)+(Math.sin(s.turn*2.7+KEYS.indexOf(a)*3.2)*.24);
+   // Observing has modest value when the AI intelligence picture is degraded.
+   if(a==="OBSERVE")value+=(100-quality)*.115;
+   scores[a]=value;
+ }
+ const ranked=KEYS.slice().sort((a,b)=>scores[b]-scores[a]);
+ return {action:ranked[0],scores,dist,scan};
+}
+function riskLevel(s){return s.tension>=82?"CRITICAL":s.tension>=62?"SEVERE":s.tension>=42?"ELEVATED":"STABLE"}
+function briefing(s,side,forecasted){
+ const h=opposite(side),f=forecasted.dist.slice().sort((a,b)=>b[1]-a[1]);
+ if(s.learning>.72)return "Prediction: a continued confrontation has no favorable terminal state.";
+ if(s.tension>80)return "Warning: further confrontation may invalidate all remaining outcomes.";
+ if(f[0][1]>.38)return "Pattern recognized: "+side.toLowerCase()+" predicts repeated "+ACTIONS[f[0][0]].label.toLowerCase()+".";
+ return "Evaluating "+h.toLowerCase()+" strategic response under uncertainty.";
+}
+
+// Original low-resolution vector coastlines, purposefully schematic.
+// Geometry is illustrative and not a geopolitical boundary or targeting map.
+const LAND=[
+ // North America
+ [[-168,66],[-162,59],[-153,58],[-146,60],[-139,59],[-134,54],[-129,53],[-127,49],[-124,43],[-124,38],[-118,33],[-114,29],[-112,25],[-108,23],[-105,20],[-100,19],[-96,16],[-92,15],[-88,17],[-86,20],[-90,23],[-96,25],[-97,28],[-92,30],[-86,30],[-82,27],[-80,25],[-80,30],[-77,34],[-75,37],[-74,40],[-70,42],[-68,45],[-64,46],[-60,50],[-56,53],[-58,57],[-62,59],[-69,61],[-77,56],[-83,56],[-91,58],[-93,62],[-89,65],[-84,68],[-81,73],[-93,74],[-102,71],[-109,71],[-117,69],[-125,70],[-136,69],[-145,70],[-155,71],[-161,70]],
+ // Central and South America
+ [[-91,16],[-86,16],[-83,12],[-82,9],[-78,8],[-76,10],[-73,11],[-69,12],[-65,10],[-60,8],[-58,6],[-52,4],[-49,0],[-45,-2],[-39,-5],[-35,-8],[-38,-15],[-41,-20],[-44,-23],[-48,-27],[-52,-32],[-56,-35],[-59,-39],[-64,-43],[-67,-49],[-68,-54],[-72,-53],[-74,-48],[-75,-41],[-73,-35],[-71,-29],[-70,-23],[-72,-17],[-75,-12],[-79,-8],[-80,-3],[-79,3],[-77,6],[-81,9],[-85,10]],
+ // Greenland
+ [[-73,77],[-65,81],[-55,83],[-44,82],[-30,81],[-19,76],[-20,70],[-24,67],[-35,64],[-42,60],[-49,61],[-54,66],[-58,70],[-68,72]],
+ // Caribbean, islands
+ [[-85,22],[-81,23],[-76,22],[-74,20],[-78,20],[-82,21]],
+ [[-74,19],[-70,20],[-68,18],[-71,18]],
+ [[-67,18],[-65,18],[-65,17],[-67,17]],
+ // Canadian northern islands
+ [[-119,74],[-113,77],[-101,77],[-99,74],[-107,73]],
+ [[-97,76],[-91,79],[-82,79],[-80,75],[-89,74]],
+ [[-80,75],[-73,76],[-67,73],[-70,69],[-78,71]],
+ [[-91,72],[-82,73],[-80,69],[-86,68]],
+ // Europe and Asia
+ [[-10,36],[-9,40],[-9,43],[-4,44],[0,46],[3,48],[5,52],[8,54],[10,56],[8,57],[5,61],[8,65],[13,68],[19,70],[25,71],[32,70],[40,67],[45,68],[53,69],[61,71],[70,72],[80,73],[88,75],[101,77],[111,75],[120,73],[133,72],[145,72],[155,70],[165,69],[179,67],[180,61],[170,59],[162,61],[155,57],[152,52],[144,51],[140,47],[135,43],[132,39],[130,42],[128,39],[125,39],[122,36],[121,31],[120,26],[117,23],[112,21],[109,20],[108,17],[110,15],[108,11],[104,10],[102,7],[101,3],[104,1],[103,-2],[100,1],[98,6],[96,10],[95,16],[91,22],[89,22],[86,21],[82,17],[81,13],[79,9],[77,8],[74,13],[73,18],[70,22],[67,25],[63,25],[60,26],[57,26],[56,22],[53,25],[50,29],[48,30],[47,34],[43,37],[40,39],[36,36],[35,33],[33,31],[30,31],[28,35],[26,36],[24,40],[28,41],[30,44],[27,46],[24,45],[20,42],[18,40],[15,39],[12,44],[10,44],[9,42],[7,43],[3,43],[1,40],[-4,36]],
+ // Iberia, mediterranean islands
+ [[-8,43],[-2,43],[3,42],[0,39],[-5,36],[-9,37]],
+ [[12,38],[15,38],[15,37],[12,37]],[[8,41],[10,41],[10,39],[8,39]],
+ // British Isles and Iceland
+ [[-8,58],[-4,59],[-2,56],[-3,54],[0,53],[1,51],[-5,50],[-6,53],[-6,55]],
+ [[-10,55],[-7,55],[-6,52],[-9,51],[-11,53]],
+ [[-25,65],[-20,67],[-14,66],[-13,64],[-20,63]],
+ // Africa
+ [[-17,15],[-17,22],[-12,28],[-10,32],[-6,35],[-1,36],[6,37],[10,34],[18,33],[25,32],[30,31],[33,29],[35,23],[39,17],[43,12],[51,11],[48,7],[43,3],[41,-2],[40,-7],[39,-12],[35,-19],[33,-24],[29,-30],[23,-34],[18,-34],[14,-29],[12,-22],[13,-16],[11,-11],[8,-6],[8,-1],[9,4],[5,5],[0,5],[-5,5],[-9,7],[-13,10]],
+ // Arabian peninsula, made distinct from Africa by Red Sea
+ [[35,30],[40,32],[47,30],[51,26],[55,25],[58,22],[55,18],[49,16],[43,13],[40,18],[37,25]],
+ // Japan
+ [[139,41],[143,44],[145,43],[143,40],[141,39],[141,36],[137,35],[135,34],[132,33],[131,34],[135,36],[138,38]],
+ [[129,33],[132,33],[131,31]],
+ // Madagascar
+ [[49,-12],[50,-16],[47,-21],[45,-25],[43,-24],[44,-20],[46,-15]],
+ // South East Asia archipelago
+ [[95,5],[99,4],[103,0],[106,-4],[103,-6],[100,-3],[97,1]],
+ [[105,-6],[110,-7],[115,-8],[114,-9],[109,-8],[105,-7]],
+ [[109,1],[114,5],[118,5],[119,0],[116,-4],[111,-3]],
+ [[120,1],[123,2],[125,0],[124,-4],[122,-5],[121,-2]],
+ [[129,-3],[133,-3],[137,-5],[141,-6],[148,-8],[150,-10],[145,-10],[140,-8],[135,-7],[131,-5]],
+ [[121,19],[124,18],[123,15],[120,13],[119,16]],[[123,12],[126,11],[125,7],[122,8]],
+ // Sri Lanka
+ [[80,9],[82,8],[81,6],[80,6]],
+ // Australia and Tasmania
+ [[113,-22],[115,-17],[120,-18],[125,-14],[130,-13],[134,-12],[137,-15],[141,-16],[143,-13],[145,-16],[146,-20],[150,-23],[153,-27],[152,-31],[149,-35],[145,-39],[141,-38],[137,-35],[133,-33],[128,-32],[124,-33],[119,-34],[115,-33],[113,-29]],
+ [[144,-40],[148,-40],[147,-44],[145,-43]],
+ [[172,-34],[175,-36],[178,-39],[176,-41],[173,-39]],
+ [[168,-41],[172,-41],[174,-43],[170,-46],[166,-46],[167,-44]],
+ // Antarctica (visible schematic edge)
+ [[-180,-64],[-150,-66],[-120,-70],[-90,-70],[-70,-63],[-55,-65],[-30,-73],[0,-70],[30,-67],[60,-68],[90,-65],[120,-66],[150,-69],[180,-65],[180,-80],[-180,-80]],
+ // Eastern Siberian tip on west edge of projection
+ [[-180,67],[-175,65],[-170,65],[-170,61],[-177,60],[-180,61]]
+];
+const MAP_W=1200, MAP_H=530;
+function project(lon,lat){return [28+(lon+180)/360*(MAP_W-56),25+(83-lat)/149*(MAP_H-50)]}
+const MAP_STYLES={
+ classic:{bg:"#030c11",grid:"rgba(70,126,133,.18)",frame:"rgba(93,143,149,.35)",land:"#10282f",coast:"#5c8c8a",labels:"#57777b",WEST:"#5bc8e8",EAST:"#ef876f",wrgb:"65,164,217",ergb:"224,104,87",dialogue:"112,220,180",scan:"116,210,177",halo:.17},
+ phosphor:{bg:"#010803",grid:"rgba(72,144,72,.19)",frame:"rgba(88,185,88,.43)",land:"#07160a",coast:"#77c77a",labels:"#527e50",WEST:"#83e9da",EAST:"#e2af72",wrgb:"99,222,199",ergb:"226,161,94",dialogue:"133,247,146",scan:"139,243,142",halo:.075},
+ amber:{bg:"#080400",grid:"rgba(158,105,34,.21)",frame:"rgba(208,141,52,.37)",land:"#160c02",coast:"#d79a45",labels:"#8c6530",WEST:"#ffe6a3",EAST:"#ef8057",wrgb:"255,210,120",ergb:"238,116,69",dialogue:"250,193,109",scan:"239,177,73",halo:.065}
+};
+let displayMode="phosphor";
+try{const saved=localStorage.getItem("gtw-display-mode");if(saved&&MAP_STYLES[saved])displayMode=saved}catch(e){}
+const mapStyle=mode=>MAP_STYLES[mode]||MAP_STYLES.classic;
+function makeMapBase(ctx,mode="classic"){
+ const style=mapStyle(mode);
+ ctx.fillStyle=style.bg;ctx.fillRect(0,0,MAP_W,MAP_H);
+ ctx.strokeStyle=style.grid;ctx.lineWidth=mode==="classic"?.8:.65;
+ for(let lon=-180;lon<=180;lon+=15){const [x]=project(lon,0);ctx.beginPath();ctx.moveTo(x,24);ctx.lineTo(x,MAP_H-24);ctx.stroke()}
+ for(let lat=-60;lat<=75;lat+=15){const [,y]=project(0,lat);ctx.beginPath();ctx.moveTo(28,y);ctx.lineTo(MAP_W-28,y);ctx.stroke()}
+ ctx.strokeStyle=style.frame;ctx.strokeRect(28,24,MAP_W-56,MAP_H-48);
+ // Geographic outline: no individual nation or actual military installation.
+ ctx.fillStyle=style.land;ctx.strokeStyle=style.coast;ctx.lineWidth=mode==="classic"?1.25:1.1;ctx.lineJoin="round";
+ for(const poly of LAND){
+  ctx.beginPath();
+  poly.forEach((v,i)=>{const [x,y]=project(...v);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});
+  ctx.closePath();ctx.fill();ctx.stroke();
+ }
+ // Sparse graticule annotations, as on a vintage instrument display.
+ ctx.font="11px monospace";ctx.fillStyle=style.labels;ctx.textAlign="center";
+ for(let lon=-150;lon<=150;lon+=60){const [x]=project(lon,0);ctx.fillText(lon===0?"000":Math.abs(lon)+(lon<0?"W":"E"),x,MAP_H-8)}
+ ctx.textAlign="left";ctx.fillText("75N",4,54);ctx.fillText("EQ",7,project(0,0)[1]);ctx.fillText("60S",4,MAP_H-28);
+}
+const nodes={WEST:[[.20,.42],[.28,.34],[.39,.38]],EAST:[[.65,.36],[.74,.44],[.84,.39]]};
+const COLORS={WEST:"#5bc8e8",EAST:"#ef876f"};
+function mapFrame(ctx,base,state,time,events,thinking,mode="classic",estimatedSide=null){
+ const style=mapStyle(mode);
+ ctx.clearRect(0,0,MAP_W,MAP_H);ctx.drawImage(base,0,0);
+ // Abstract, deliberately non-precise theater areas. These are visual
+ // allegories for strategic posture, not target coordinates or strike paths.
+ const tension=state?state.tension:22;
+ for(const side of ["WEST","EAST"]){
+  let rgb=side==="WEST"?style.wrgb:style.ergb;
+  const point=nodes[side][1],cx=point[0]*MAP_W,cy=point[1]*MAP_H;
+  let grd=ctx.createRadialGradient(cx,cy,20,cx,cy,160);
+  grd.addColorStop(0,"rgba("+rgb+","+((mode==="classic"?.14:.025)+(state?.[side].posture??35)/100*style.halo)+")");
+  grd.addColorStop(1,"rgba("+rgb+",0)");
+  ctx.fillStyle=grd;ctx.fillRect(cx-180,cy-180,360,360);
+  for(let i=0;i<nodes[side].length;i++){
+   const [u,v]=nodes[side][i],x=u*MAP_W,y=v*MAP_H,p=(time*.42+i*.31+(side==="EAST"?.4:0))%1;
+   ctx.strokeStyle="rgba("+rgb+","+((1-p)*.33)+")";ctx.lineWidth=1;
+   ctx.beginPath();ctx.arc(x,y,8+p*(13+tension*.19),0,Math.PI*2);ctx.stroke();
+   ctx.strokeStyle=style[side];ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x-5,y);ctx.lineTo(x+5,y);ctx.moveTo(x,y-5);ctx.lineTo(x,y+5);ctx.stroke();
+   ctx.fillStyle=style[side];ctx.fillRect(x-1,y-1,2,2);
+  }
+  ctx.font="14px monospace";ctx.fillStyle=style[side];ctx.textAlign="center";ctx.fillText(side+" // "+(state?(side===estimatedSide?"~":"")+String(Math.round(state[side].posture)).padStart(2,"0"):"--"),cx,cy-30);
+ }
+ for(const evt of events){
+  const age=time-evt.start;if(age<0||age>evt.life)continue;
+  const f=clamp(age/evt.life,0,1),from=nodes[evt.side][evt.i%3],to=nodes[opposite(evt.side)][(evt.i+1)%3];
+  const ax=from[0]*MAP_W,ay=from[1]*MAP_H,bx=to[0]*MAP_W,by=to[1]*MAP_H;
+  const cx=(ax+bx)/2,cy=Math.max(36,Math.min(ay,by)-70-evt.i*16);
+  const a=Math.sin(Math.PI*f)*.85;
+  const colour=evt.action==="NEGOTIATE"||evt.action==="STAND_DOWN"?style.dialogue:evt.side==="WEST"?style.wrgb:style.ergb;
+  // A decorative link visualizes exchange of signals, not a physical trajectory.
+  ctx.strokeStyle="rgba("+colour+","+(.25*a)+")";ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(ax,ay);ctx.quadraticCurveTo(cx,cy,bx,by);ctx.stroke();
+  const head=clamp(f*1.35,0,1);
+  let loc=t=>[(1-t)*(1-t)*ax+2*(1-t)*t*cx+t*t*bx,(1-t)*(1-t)*ay+2*(1-t)*t*cy+t*t*by];
+  ctx.beginPath();
+  for(let j=0;j<=25;j++){let t=Math.max(0,head-.35)+j/25*Math.min(.35,head);const p=loc(t);j?ctx.lineTo(...p):ctx.moveTo(...p)}
+  ctx.strokeStyle="rgba("+colour+","+(.83*a)+")";ctx.lineWidth=1.9;ctx.stroke();
+  const [x,y]=loc(head);ctx.fillStyle="rgba("+colour+","+a+")";ctx.beginPath();ctx.arc(x,y,2.4,0,Math.PI*2);ctx.fill();
+ }
+ if(thinking){
+   const x=28+(time*230)%(MAP_W-56);
+   const grd=ctx.createLinearGradient(x-40,0,x+40,0);grd.addColorStop(0,"rgba("+style.scan+",0)");grd.addColorStop(.5,"rgba("+style.scan+",.15)");grd.addColorStop(1,"rgba("+style.scan+",0)");
+   ctx.fillStyle=grd;ctx.fillRect(x-40,24,80,MAP_H-48);
+   ctx.strokeStyle="rgba("+style.scan+",.7)";ctx.beginPath();ctx.moveTo(x,24);ctx.lineTo(x,MAP_H-24);ctx.stroke();
+ }
+}
+class CRT{
+ constructor(canvas,source){
+  this.canvas=canvas;this.source=source;this.gl=null;
+  try{
+   const gl=canvas.getContext("webgl",{alpha:false,antialias:false});if(!gl)throw Error("webgl");
+   this.gl=gl;
+   const vert=`attribute vec2 a;varying vec2 v;void main(){v=vec2((a.x+1.)*.5,(1.-a.y)*.5);gl_Position=vec4(a,0.,1.);}`;
+   const frag=`precision mediump float;varying vec2 v;uniform sampler2D map;uniform float clock;uniform vec2 size;uniform int mode;void main(){
+    float retro=mode==0?0.:1.;
+    vec2 q=v-.5;
+    vec2 p=v+q*dot(q,q)*.033*retro;
+    if(p.x<0.||p.x>1.||p.y<0.||p.y>1.){gl_FragColor=vec4(0.,0.,0.,1.);return;}
+    vec3 c=texture2D(map,p).rgb;
+    vec2 u=vec2(1./size.x,1./size.y);
+    vec3 glow=(texture2D(map,p+vec2(u.x*2.,0.)).rgb+texture2D(map,p-vec2(u.x*2.,0.)).rgb+texture2D(map,p+vec2(0.,2.*u.y)).rgb+texture2D(map,p-vec2(0.,2.*u.y)).rgb)*.25;
+    vec3 soft=(texture2D(map,p+vec2(u.x*4.,0.)).rgb+texture2D(map,p-vec2(u.x*4.,0.)).rgb)*.5;
+    c=c*.96+glow*(.19+.23*retro)+soft*.11*retro;
+    float scan=1.-(.03+.095*retro)+(.03+.095*retro)*sin(p.y*size.y*3.14159265);
+    float roll=1.+(.014+.013*retro)*sin(p.y*12.-clock*.9);
+    float vign=1.-(.24+.09*retro)*dot(q,q)*1.6;
+    gl_FragColor=vec4(c*scan*roll*vign,1.);
+   }`;
+   const sh=(t,s)=>{let x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x};
+   const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vert));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,frag));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+   gl.useProgram(p);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+   const a=gl.getAttribLocation(p,"a");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+   this.tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.tex);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+   gl.uniform1i(gl.getUniformLocation(p,"map"),0);this.clock=gl.getUniformLocation(p,"clock");this.size=gl.getUniformLocation(p,"size");this.mode=gl.getUniformLocation(p,"mode");
+   canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();this.gl=null;canvas.classList.add("off");source.classList.remove("off")});
+  }catch(e){this.gl=null;canvas.classList.add("off");source.classList.remove("off")}
+ }
+ render(time,mode="classic"){
+  if(!this.gl)return;const gl=this.gl,rect=this.canvas.getBoundingClientRect();const dpr=Math.min(devicePixelRatio||1,2);
+  const w=Math.min(1800,Math.max(1,Math.round(rect.width*dpr))),h=Math.min(800,Math.max(1,Math.round(rect.height*dpr)));
+  if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h}
+  gl.viewport(0,0,w,h);gl.bindTexture(gl.TEXTURE_2D,this.tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,this.source);
+  gl.uniform1f(this.clock,time);gl.uniform2f(this.size,w,h);gl.uniform1i(this.mode,mode==="classic"?0:mode==="phosphor"?1:2);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ }
+}
+
+const $=id=>document.getElementById(id);
+let state=null,player=null,busy=false,gameToken=0,events=[],soundOn=false,voiceOn=false,audioCtx=null;
+let now=0;
+let reports=null,observedHistory=null,timeline=null,visibleState=null;
+function refreshVisible(){
+ visibleState=state&&player?perceivedState(state,player,reports[player],observedHistory[player]):null;
+}
+function showEvent(){
+ const event=state?.event;
+ $("newsWire").dataset.active=String(!!event);
+ $("newsTitle").textContent=event?event.title:"NO ACTIVE EVENT";
+ $("newsDetail").textContent=event?event.detail:state?"No new public developments this turn.":"Awaiting alliance selection.";
+ $("newsImpact").textContent=event?"TENSION "+signed(event.t)+"  /  DIALOGUE "+signed(event.trust)+"  /  INTEL "+signed(event.intel):"—";
+}
+function announceEvent(){
+ if(!state||state.result)return;
+ state.event=eventFor(timeline,state.turn);
+ if(state.event)log("GEOPOLITICAL WIRE: "+state.event.title+" // "+state.event.detail,state.event.t>0?"warn":"mainframe",state.turn);
+}
+
+const source=$("source"),ctx=source.getContext("2d"),base=document.createElement("canvas");
+base.width=MAP_W;base.height=MAP_H;makeMapBase(base.getContext("2d"),displayMode);
+const crt=new CRT($("screen"),source);
+function setMode(mode){
+ if(!MAP_STYLES[mode])return;
+ displayMode=mode;document.body.dataset.mode=mode;
+ $("modeMain").value=$("modeIntro").value=mode;
+ makeMapBase(base.getContext("2d"),mode);
+ try{localStorage.setItem("gtw-display-mode",mode)}catch(e){}
+}
+for(const id of ["modeMain","modeIntro"])$(id).addEventListener("change",e=>{setMode(e.target.value);display()});
+setMode(displayMode);
+let activeScan=null,scanFrom=0;
+function resetScan(){activeScan=null;$("scanStates").textContent="----";$("scanTerminal").textContent="----";}
+function showScan(scan,complete=false){
+ if(!scan)return;
+ const phase=complete?1:Math.min(1,Math.max(0,(now-scanFrom)/.96));
+ $("scanStates").textContent=String(Math.round(scan.states*phase)).padStart(4,"0");
+ $("scanTerminal").textContent=String(Math.round(scan.terminal*phase)).padStart(4,"0");
+}
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function frame(ms){
+ now=ms/1000;events=events.filter(e=>now-e.start<e.life);
+ mapFrame(ctx,base,visibleState,reduced?0:now,events,busy,displayMode,player?opposite(player):null);crt.render(reduced?0:now,displayMode);
+ if(busy&&activeScan)showScan(activeScan,reduced);
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+function ping(kind="normal"){
+ if(!soundOn)return;
+ try{
+  audioCtx??=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume().catch(()=>{});
+  const t=audioCtx.currentTime,osc=audioCtx.createOscillator(),g=audioCtx.createGain();
+  osc.type="sine";osc.frequency.setValueAtTime(kind==="warning"?330:620,t);
+  if(kind==="warning")osc.frequency.exponentialRampToValueAtTime(170,t+.21);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.08,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+.14);
+  osc.connect(g);g.connect(audioCtx.destination);osc.start(t);osc.stop(t+.24);
+ }catch(e){}
+}
+function say(text){
+ if(!voiceOn||!("speechSynthesis" in window))return;
+ try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.88;u.pitch=.74;u.volume=.72;speechSynthesis.speak(u)}catch(e){}
+}
+$("sound").addEventListener("click",()=>{soundOn=!soundOn;$("sound").setAttribute("aria-pressed",soundOn);$("sound").textContent=soundOn?"SOUND ON":"SOUND OFF";if(soundOn)ping()});
+$("voice").addEventListener("click",()=>{voiceOn=!voiceOn;$("voice").setAttribute("aria-pressed",voiceOn);$("voice").textContent=voiceOn?"VOICE ON":"VOICE OFF";if(voiceOn)say("WOPR online.");else if("speechSynthesis" in window)speechSynthesis.cancel()});
+if(!("speechSynthesis" in window)){$("voice").disabled=true;$("voice").title="Speech synthesis unavailable on this device."}
+function log(text,kind="",turnOverride=null){
+ const row=document.createElement("div");row.className="log-entry "+kind;
+ const stamp=document.createElement("time");stamp.textContent=state?String(Math.min(MAX_TURNS,turnOverride??state.turn)).padStart(2,"0"):"--";
+ const message=document.createElement("span");message.textContent=text;row.append(stamp,message);$("log").append(row);
+ if($("log").children.length>90)$("log").firstChild.remove();
+ $("log").scrollTop=$("log").scrollHeight;
+}
+function bar(id,n){$(id).style.width=Math.round(clamp(n))+"%"}
+function fmt(n){return String(Math.round(n))}
+const displayKeys=KEYS;
+for(const [i,k] of displayKeys.entries()){
+ const b=document.createElement("button");b.className="command";b.dataset.action=k;b.type="button";b.disabled=true;
+ const top=document.createElement("span");top.className="key";top.textContent=String(i+1).padStart(2,"0");
+ const name=document.createElement("strong");name.textContent=ACTIONS[k].label;
+ const hint=document.createElement("span");hint.className="hint";hint.textContent=ACTIONS[k].hint;
+ b.append(top,name,hint);b.addEventListener("click",()=>act(k));$("commands").append(b);
+}
+const commandButtons=Array.from(document.querySelectorAll(".command"));
+function display(){
+ const s=visibleState||newState();
+ const shownTurn=s.result?s.turn-1:s.turn;
+ $("turnVal").textContent=String(Math.min(shownTurn,MAX_TURNS)).padStart(2,"0")+"/"+MAX_TURNS;
+ $("tensionVal").textContent=fmt(s.tension);$("trustVal").textContent=fmt(s.trust);$("riskVal").textContent=riskLevel(s);
+ bar("turnBar",shownTurn/MAX_TURNS*100);bar("tensionBar",s.tension);bar("trustBar",s.trust);bar("riskBar",s.tension);
+ const colour=s.tension>=82?"#ef856e":s.tension>=62?"#d9aa67":displayMode==="classic"?"#81c5a5":"var(--phosphor)";
+ $("tensionBar").style.background=$("riskBar").style.background=colour;
+ $("tensionVal").classList.toggle("hot",s.tension>=82);$("riskVal").classList.toggle("hot",s.tension>=82);
+ for(const side of ["WEST","EAST"]){
+  const estimated=!!player&&side!==player,r=estimated?reports[player]:null;
+  const prefix=estimated?"~":"";
+  $(side+"panel").dataset.estimated=String(estimated);
+  $(side+"posture").textContent=prefix+fmt(s[side].posture);$(side+"continuity").textContent=prefix+fmt(s[side].continuity);
+  bar(side+"postureBar",s[side].posture);bar(side+"continuityBar",s[side].continuity);
+  $(side+"role").textContent=player?(side===player?"HUMAN OPERATOR":"WOPR"):"—";
+  $(side+"intel").textContent=estimated?"INTEL "+r.quality+"/100 · AGE "+r.age:player?"OWN DATA / CONFIRMED":"—";
+  const order=s.history.at(-1)?.[side];
+  $(side+"order").textContent=estimated?(r.order?"~"+ACTIONS[r.order].label:"UNCONFIRMED"):order?ACTIONS[order].label:"—";
+ }
+ $("learningCaption").textContent=state?"WOPR ADAPTATION "+Math.round(s.learning*100)+"%":"WOPR ADAPTATION —";
+ for(const b of commandButtons)b.disabled=!state||busy||!!state.result;
+ $("commandStatus").textContent=!state?"AWAITING SELECTION":state.result?"SIMULATION COMPLETE":busy?"PROCESSING":"AWAITING COMMAND";
+ $("mapStatus").textContent=busy?"COMPUTING RESPONSE":state?.result?"LINK CLOSED":"LINK ACTIVE";
+ if(state) $("mapCaption").textContent="STRATEGIC EQUILIBRIUM // "+riskLevel(s);
+ showEvent();
+}
+function start(side){
+ gameToken++;state=newState();player=side;busy=false;events=[];reports={WEST:initialReport(),EAST:initialReport()};observedHistory={WEST:[],EAST:[]};timeline=newTimeline();refreshVisible();resetScan();$("intro").hidden=true;$("end").hidden=true;$("gameShell").inert=false;
+ $("log").replaceChildren();log("WOPR connected. Human operator: "+side+".","mainframe");
+ log("Strategic equilibrium established.");
+ $("assessment").textContent="Choose your first command. Rival intelligence is estimated; OBSERVE refreshes the report.";
+ display();commandButtons.forEach(b=>b.classList.remove("selected"));commandButtons[0].focus();ping();say("Connection established. Awaiting command.");
+}
+function openIntro(){
+ gameToken++;state=null;player=null;busy=false;events=[];reports=null;observedHistory=null;timeline=null;visibleState=null;resetScan();$("end").hidden=true;$("intro").hidden=false;$("gameShell").inert=true;
+ $("log").replaceChildren();log("Initializing strategic simulation.","mainframe");
+ $("assessment").textContent="Select an alliance to establish the connection.";
+ $("mapCaption").textContent="Awaiting alliance selection";
+ commandButtons.forEach(b=>b.classList.remove("selected"));display();
+ document.querySelector(".choice.WEST").focus();
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+}
+function launchSignals(side,action){
+ const count=action==="ESCALATE"?5:action==="OBSERVE"?1:action==="DEFEND"?2:3;
+ for(let i=0;i<count;i++)events.push({side,action,i,start:now+i*.14,life:2.1+i*.11})
+}
+function act(action){
+ if(!state||busy||state.result||!ACTIONS[action])return;
+ busy=true;const token=gameToken;
+ const ai=opposite(player),prediction=chooseAI(perceivedState(state,ai,reports[ai],observedHistory[ai]),ai,reports[ai].quality);
+ activeScan=prediction.scan;scanFrom=now;showScan(activeScan,false);
+ commandButtons.forEach(b=>b.classList.toggle("selected",b.dataset.action===action));
+ $("assessment").textContent="WOPR is evaluating possible responses...";
+ log(player+": "+ACTIONS[action].label,"human");launchSignals(player,action);display();ping();
+ setTimeout(()=>{
+  if(token!==gameToken||!state)return;
+  showScan(prediction.scan,true);
+  const old=state;
+  state=player==="WEST"?simulate(old,action,prediction.action):simulate(old,prediction.action,action);
+  // Neither observer receives the true opponent order unless its report resolves it.
+  for(const side of ["WEST","EAST"]){
+   const own=side===player?action:prediction.action;
+   reports[side]=newReport(state,side,reports[side],own==="OBSERVE",old.event);
+   observedHistory[side].push({turn:old.turn,[side]:own,[opposite(side)]:reports[side].order});
+  }
+  const report=reports[player],order=report.order;
+  log(ai+" WOPR REPORT: "+(order?"~"+ACTIONS[order].label:"UNCONFIRMED")+" // INTEL "+report.quality+"/100"+(report.age?" · STALE "+report.age:""),"mainframe",old.turn);
+  launchSignals(ai,order||"OBSERVE");
+  if(old.event)log("EVENT EFFECT APPLIED // "+old.event.title,"",old.turn);
+  const d=state.tension-old.tension;
+  log("Tension "+(d>0?"+":"")+Math.round(d)+" · dialogue "+Math.round(state.trust)+"/100",state.tension>=82?"warn":"",old.turn);
+  let memo=(report.age?"Stale rival report. ":"Rival estimate updated. ")+"Intelligence quality "+report.quality+"/100.";
+  if(action==="OBSERVE"){
+   memo="Fresh intel: "+report.quality+"/100. ~"+fmt(report.posture)+" posture, ~"+fmt(report.continuity)+" continuity. WOPR model: "+prediction.scan.catastrophic+"/"+prediction.scan.states+" catastrophic branches.";
+  }
+  $("assessment").textContent=memo;
+  if(state.tension>=82)log("Warning: strategic equilibrium is critically unstable.","warn",old.turn);
+  if(state.learning>.72&&old.learning<=.72)log("WOPR: competitive optimization is no longer sufficient.","mainframe",old.turn);
+  busy=false;announceEvent();refreshVisible();commandButtons.forEach(b=>b.classList.remove("selected"));display();ping(state.tension>=82?"warning":"normal");
+  $("announcer").textContent=ai+" report: "+(order?ACTIONS[order].label:"unconfirmed")+". "+memo;
+  say(state.result?state.result:riskLevel(state)==="CRITICAL"?"Warning. Equilibrium unstable.":order?"Rival report: "+ACTIONS[order].label+".":"Rival command unconfirmed.");
+  if(state.result)setTimeout(()=>{if(token===gameToken&&state?.result)finish()},650);
+ },reduced?350:1000);
+}
+function finish(){
+ const s=state,r=s.result,el=$("resultHeadline");el.textContent=r;
+ el.className=r==="SURVIVAL"?"survival":r==="MUTUAL DESTRUCTION"?"destruction":"pyrrhic";
+ const text=r==="MUTUAL DESTRUCTION"?"The confrontation eliminated the possibility of a favorable outcome for either alliance. WOPR terminates the simulation."
+ :r==="PYRRHIC VICTORY"?"An apparent strategic advantage has come at an unacceptable cost. A favorable position is not the same as a successful outcome."
+ :"Both alliances remain viable. Strategic confrontation ends without the destruction of either side.";
+ $("resultText").textContent=text;$("finalWest").textContent=fmt(s.WEST.continuity);$("finalEast").textContent=fmt(s.EAST.continuity);$("finalTension").textContent=fmt(s.tension);
+ $("end").hidden=false;$("gameShell").inert=true;log("TERMINAL STATE: "+r,r==="SURVIVAL"?"mainframe":"warn",s.turn-1);if($("help").hidden)$("playAgain").focus();say(text);
+}
+
+const help=$("help"),helpClose=$("helpClose");
+let helpReturn=null;
+$("helpTurns").textContent=String(MAX_TURNS);
+for(const [i,k] of KEYS.entries()){
+ const row=document.createElement("div");row.className="help-command";
+ const number=document.createElement("span");number.className="num";number.textContent=String(i+1).padStart(2,"0");
+ const name=document.createElement("strong");name.textContent=ACTIONS[k].label;
+ const description=document.createElement("span");description.textContent=ACTIONS[k].help;
+ row.append(number,name,description);$("helpCommands").append(row);
+}
+function openHelp(btn){
+ if(!help.hidden)return;
+ helpReturn=btn;help.hidden=false;
+ $("gameShell").inert=true;$("intro").inert=true;$("end").inert=true;
+ helpClose.focus();
+}
+function closeHelp(){
+ if(help.hidden)return;
+ help.hidden=true;$("intro").inert=false;$("end").inert=false;
+ $("gameShell").inert=!$("intro").hidden||!$("end").hidden;
+ // A turn may finish while instructions are open; preserve the result
+ // and restore focus to the correct visible surface.
+ if(!$("end").hidden)$("playAgain").focus();
+ else if(helpReturn)helpReturn.focus();
+ helpReturn=null;
+}
+for(const id of ["helpMain","helpIntro","helpEnd"])$(id).addEventListener("click",()=>openHelp($(id)));
+helpClose.addEventListener("click",closeHelp);
+document.addEventListener("keydown",e=>{if(!help.hidden&&e.key==="Escape"){e.preventDefault();closeHelp()}});
+
+document.querySelectorAll(".choice").forEach(b=>b.addEventListener("click",()=>start(b.dataset.side)));
+$("newGame").addEventListener("click",openIntro);$("playAgain").addEventListener("click",openIntro);
+document.addEventListener("keydown",e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||(e.target?.tagName==="INPUT"||e.target?.tagName==="SELECT"))return;
+ if(!$("intro").hidden||!$("end").hidden||!$("help").hidden)return;
+ const i=Number(e.key)-1;if(i>=0&&i<KEYS.length){e.preventDefault();act(KEYS[i])}
+});
+display();
+document.querySelector(".choice.WEST").focus();
+
+</script>
+</body>
+</html>
