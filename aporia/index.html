@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>aporia | 3TERNITIES</title>
+<meta name="description" content="A living digital artwork by Egidio Casati, exploring hope, imprisonment and the illusion of progress.">
+<meta name="theme-color" content="#080807">
+<meta property="og:type" content="website">
+<meta property="og:title" content="aporia | 3TERNITIES">
+<meta property="og:description" content="A living digital artwork by Egidio Casati.">
+<meta property="og:url" content="https://egidiocasati.github.io/3ternities/aporia/">
+<meta property="og:image" content="https://egidiocasati.github.io/3ternities/aporia/artwork.jpg">
+<meta property="og:image:width" content="960"><meta property="og:image:height" content="540">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="aporia | 3TERNITIES">
+<meta name="twitter:image" content="https://egidiocasati.github.io/3ternities/aporia/artwork.jpg">
+<link rel="canonical" href="https://egidiocasati.github.io/3ternities/aporia/">
+<link rel="stylesheet" href="../artwork-nav.css?v=1">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{color-scheme:dark;--ink:#f1ede5;--muted:#a19b92}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#080807;color:var(--ink)}
+body{font:400 12px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button{color:inherit;font:inherit;letter-spacing:.065em;white-space:nowrap;cursor:pointer;background:rgba(15,14,12,.69);border:1px solid rgba(255,255,255,.22);border-radius:1px;padding:9px 13px;touch-action:manipulation;transition:background .16s,border-color .16s}
+button:hover,button:focus-visible{background:rgba(255,255,255,.12);border-color:#e4ddd0;outline:none}
+button:disabled{opacity:.42;cursor:default}
+#stage,#scene,#firstLayer{position:absolute;inset:0;overflow:hidden}
+#stage{touch-action:none}
+#scene{width:100%;height:100%;background:#080807}
+.film{position:absolute;max-width:none;pointer-events:none;object-fit:fill}
+#sectionFilm{filter:brightness(1.015);z-index:1;--feather:0%;
+-webkit-mask-image:linear-gradient(to right,transparent 0,black var(--feather),black calc(100% - var(--feather)),transparent 100%),linear-gradient(to bottom,transparent 0,black var(--feather),black calc(100% - var(--feather)),transparent 100%);
+-webkit-mask-composite:source-in;
+mask-image:linear-gradient(to right,transparent 0,black var(--feather),black calc(100% - var(--feather)),transparent 100%),linear-gradient(to bottom,transparent 0,black var(--feather),black calc(100% - var(--feather)),transparent 100%);mask-composite:intersect}
+#firstLayer{z-index:2;--vignette:.68}
+#firstFilm{filter:brightness(.72) contrast(1.16) saturate(.72)}
+#shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 42% 60%,transparent 14%,rgba(0,0,0,.15) 48%,rgba(0,0,0,var(--vignette)) 100%),linear-gradient(180deg,rgba(0,0,0,.16),transparent 28%)}
+#gate{position:absolute;z-index:10;inset:0;display:grid;place-items:center;background:rgba(3,3,2,.75);padding:30px;text-align:center;backdrop-filter:blur(4px)}
+.intro{max-width:440px}h1{font:300 clamp(54px,9vw,100px)/1.07 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:-.05em;margin:0 0 25px;color:#eee9de}
+p{margin:0 0 24px;color:#c5bfb6;font-size:13px;font-weight:300}#begin{min-width:132px;padding:12px 26px}
+.soundoption{display:flex;align-items:center;justify-content:center;gap:8px;margin:17px 0;color:#a49d92;font-size:11px;cursor:pointer}
+input[type=checkbox]{accent-color:#c3b9a7}#loading{font-size:11px;color:#b8b2a7;margin-top:12px}
+#bar{position:absolute;bottom:0;left:0;right:0;padding:16px max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:linear-gradient(transparent,rgba(0,0,0,.60));display:flex;align-items:end;justify-content:space-between;gap:15px;z-index:5;pointer-events:none;transition:opacity .35s}
+#bar.dim{opacity:.47}#bar:hover,#bar:focus-within{opacity:1}#bar>*{pointer-events:auto}
+.name{font:400 italic 21px/1 Georgia,serif;color:#d4cfc5}.controls{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+#timeline{position:absolute;inset:auto 0 0;height:2px;background:#ffffff16}#progress{height:100%;background:#c9c3b7a0;width:0}
+#info{position:absolute;top:16px;left:16px;padding:8px 10px;background:#0b0b0a;color:#c0bbb4;z-index:20;max-width:90%}
+.asset{position:absolute;left:-10000px;top:-10000px;visibility:hidden;width:1px;height:1px}
+@media(max-width:600px){#bar{align-items:flex-start;flex-direction:column;gap:8px;padding:10px 12px max(12px,env(safe-area-inset-bottom))}.name{font-size:17px}.controls{justify-content:flex-start;gap:5px;width:100%}.controls button{font-size:11px;padding:8px 10px}#gate{padding:24px}p{max-width:290px;margin-left:auto;margin-right:auto}}
+@media(prefers-reduced-motion:reduce){button,#bar{transition:none}}
+</style>
+</head>
+<body>
+<a class="gallery-home" href="../#work=aporia" aria-label="All artworks: return to the 3TERNITIES gallery"><span aria-hidden="true">←</span>All artworks</a>
+<main id="stage" aria-label="Aporia immersive artwork">
+  <canvas id="scene"></canvas>
+  <video id="sectionFilm" class="film" playsinline muted preload="auto" style="visibility:hidden" poster="section-poster.jpg" src="section.mp4"></video>
+  <div id="firstLayer"><video id="firstFilm" class="film" playsinline muted preload="auto" poster="poster.jpg" src="first.mp4"></video><div id="shade"></div></div>
+</main>
+<div id="gate"><div class="intro"><h1>aporia</h1><p>An immersive work. Contains intense claustrophobic imagery and optional sound. You can leave at any time.</p><button id="begin" disabled>Enter</button><label class="soundoption"><input type="checkbox" id="startSound"> Enable sound</label><div id="loading" role="status">Preparing the experience…</div></div></div>
+<nav id="bar" aria-label="Artwork controls" hidden><span class="name">aporia</span><div class="controls"><button id="pause" aria-pressed="false">Pause</button><button id="sound" aria-pressed="false">Sound off</button><button id="restart">Restart</button><button id="exit">Exit</button></div><div id="timeline" aria-hidden="true"><div id="progress"></div></div></nav>
+<div id="info" role="status" hidden></div>
+<img id="panImage" class="asset" src="panorama.webp" alt="">
+<img id="depthImage" class="asset" src="depth.webp" alt="">
+<audio id="ambience" src="ambience.mp3" preload="none" loop></audio>
+<script defer src="engine.js?v=1"></script>
+</body>
+</html>
